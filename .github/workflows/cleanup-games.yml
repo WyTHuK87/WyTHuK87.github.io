@@ -23,10 +23,13 @@ jobs:
           registry = root / "games" / "registry.json"
           data = json.loads(registry.read_text(encoding="utf-8"))
           data["categories"] = [c for c in data.get("categories", []) if c.get("id") != "shooter"]
-          data["games"] = [g for g in data.get("games", []) if g.get("category") != "shooter" and g.get("slug") != "bomb-blast"]
+          data["games"] = [g for g in data.get("games", []) if g.get("category") != "shooter" and g.get("slug") not in {"bomb-blast", "archer", "swipe-assassin", "stick-toss"}]
           registry.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
           shutil.rmtree(root / "games" / "shooter", ignore_errors=True)
           shutil.rmtree(root / "games" / "arcade" / "bomb-blast", ignore_errors=True)
+          shutil.rmtree(root / "games" / "sports" / "archer", ignore_errors=True)
+          shutil.rmtree(root / "games" / "arcade" / "swipe-assassin", ignore_errors=True)
+          shutil.rmtree(root / "games" / "arcade" / "stick-toss", ignore_errors=True)
           print("Remaining games:", len(data["games"]))
           PY
           git config user.name "github-actions[bot]"
