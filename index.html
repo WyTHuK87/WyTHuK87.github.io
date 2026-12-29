@@ -1,36 +1,44 @@
 <!doctype html>
-<html lang="ru"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080b12">
-<meta name="description" content="WyTHuK — пространство проектов, приложений и экспериментов."><title>WyTHuK — Project Hub</title>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080b12">
+<meta name="description" content="Игры WyTHuK — коллекция браузерных игр для телефона и компьютера.">
+<title>WyTHuK — Игры</title>
 <style>
-:root{color-scheme:dark;--bg:#080b12;--panel:#111a29;--text:#f4f7fb;--muted:#91a0b5;--line:#ffffff16;--a:#70e5d2;--b:#9aa8ff}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:85px}body{margin:0;background:radial-gradient(ellipse at 75% -5%,#27366a66,transparent 38%),var(--bg);color:var(--text);font:15px/1.6 Inter,system-ui,sans-serif}
-.wrap{width:min(1120px,calc(100% - 40px));margin:auto}a{color:inherit;text-decoration:none}header{height:72px;position:sticky;top:0;z-index:5;background:#080b12d9;backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
-nav{height:100%;display:flex;align-items:center;justify-content:space-between}.brand{font-size:20px;font-weight:950;letter-spacing:.14em}.brand span,.accent{color:var(--a)}.links{display:flex;gap:28px;color:var(--muted);font-size:13px}.links a:hover{color:var(--a)}.menu{display:none;background:none;border:1px solid var(--line);border-radius:9px;color:white;padding:7px 10px}
-.hero{padding:100px 0 75px;display:grid;grid-template-columns:1.3fr .7fr;gap:40px;align-items:center}.eyebrow{font-size:11px;letter-spacing:.2em;color:var(--a);font-weight:850}.eyebrow:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--a);margin:0 10px 1px 0;box-shadow:0 0 12px var(--a)}
-h1{font-size:clamp(54px,8vw,92px);line-height:.98;letter-spacing:-.07em;margin:22px 0}.gradient{background:linear-gradient(100deg,#fff,#aab8ff 55%,var(--a));color:transparent;background-clip:text}.lead{font-size:clamp(16px,2vw,19px);color:var(--muted);max-width:570px}
-.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.btn{padding:12px 17px;border-radius:11px;border:1px solid var(--line);font-size:13px;font-weight:800;transition:.2s}.btn:hover{transform:translateY(-3px);border-color:var(--a)}.primary{background:var(--a);color:#071310;border-color:var(--a)}
-.codecard{border:1px solid var(--line);border-radius:22px;padding:20px;background:linear-gradient(145deg,#172338,#0d1420);box-shadow:0 25px 80px #0006;transform:rotate(2deg)}.dots{display:flex;gap:6px;border-bottom:1px solid var(--line);padding-bottom:16px}.dots i{width:7px;height:7px;border-radius:50%;background:#ffffff55}.code{font:12px/2 ui-monospace,monospace;color:#aab7ca;padding:18px 0}.code b{color:var(--a);font-weight:500}.code strong{color:#dce4ff;font-weight:500}.code .indent{padding-left:16px}.codefoot{border-top:1px solid var(--line);padding-top:13px;color:var(--muted);font-size:10px;letter-spacing:.12em}
-section.content{padding:30px 0 80px}.head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:25px}.kicker{color:var(--a);font-size:10px;font-weight:850;letter-spacing:.2em}h2{font-size:clamp(30px,4vw,42px);letter-spacing:-.05em;margin:6px 0}.note{color:var(--muted);font-size:13px;max-width:330px;text-align:right}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.filter{cursor:pointer;border:1px solid var(--line);background:#ffffff06;color:var(--muted);border-radius:99px;padding:8px 13px;font-size:12px}.filter.active,.filter:hover{color:var(--a);border-color:#70e5d277;background:#70e5d211}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.tile{min-height:190px;padding:20px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,#131e2e,#0d1420);transition:.22s}.tile:hover{transform:translateY(-5px);border-color:#70e5d266}.tileicon{width:38px;height:38px;border-radius:12px;background:#70e5d21a;color:var(--a);display:grid;place-items:center;font-size:18px}.tile h3{margin:16px 0 5px;font-size:17px}.tile p{margin:0;color:var(--muted);font-size:12px}.empty{grid-column:1/-1;text-align:center;padding:45px 20px;border:1px dashed #ffffff30;border-radius:17px;color:var(--muted)}.empty strong{display:block;color:var(--text);font-size:16px;margin-bottom:5px}
-.about{display:grid;grid-template-columns:1fr 1fr;gap:15px}.about article{padding:23px;border:1px solid var(--line);border-radius:17px;background:#ffffff06}.about h3{margin:0 0 7px}.about p{margin:0;color:var(--muted);font-size:13px}.tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:15px}.tags span{font-size:10px;border:1px solid var(--line);padding:5px 8px;border-radius:7px;color:#c5d0df}
-footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:11px}.foot{display:flex;justify-content:space-between;gap:15px}
-.reveal{opacity:0;transform:translateY(15px);transition:.65s}.reveal.show{opacity:1;transform:none}
-@media(max-width:780px){.hero{grid-template-columns:1fr;padding:70px 0 50px}.codecard{max-width:470px;transform:none}.grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:580px){.wrap{width:calc(100% - 30px)}header{height:64px}.menu{display:block}.links{display:none;position:absolute;top:63px;left:0;right:0;background:#0b111c;padding:18px 22px;flex-direction:column;gap:14px;border-bottom:1px solid var(--line)}.links.open{display:flex}.hero{padding:58px 0 42px}h1{font-size:clamp(50px,14vw,72px)}.head{display:block}.note{text-align:left;margin-top:8px}.grid,.about{grid-template-columns:1fr}.tile{min-height:170px}.foot{flex-direction:column}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}.reveal{opacity:1;transform:none}}
-</style></head><body>
-<header><nav class="wrap"><a class="brand" href="#home">WyTHuK<span>.</span></a><div class="links" id="links"><a href="#home">Главная</a><a href="#projects">Проекты</a><a href="#about">О сайте</a></div><button class="menu" id="menu" aria-label="Меню" aria-expanded="false">☰</button></nav></header>
-<main id="home"><div class="wrap hero"><div class="reveal"><div class="eyebrow">PERSONAL PROJECT HUB</div><h1><span class="gradient">Идеи.</span><br>Код. Результат.</h1><p class="lead">Пространство проектов WyTHuK. Приложения, инструменты и эксперименты собраны в одном месте.</p><div class="actions"><a class="btn primary" href="#projects">Смотреть проекты ↗</a><a class="btn" href="#about">О портале ↓</a></div></div>
-<div class="codecard reveal"><div class="dots"><i></i><i></i><i></i></div><div class="code"><div><b>const</b> creator = <strong>"WyTHuK"</strong>;</div><div><b>const</b> mindset = <strong>"build"</strong>;</div><div class="indent">ideas.push(<strong>"something useful"</strong>);</div><br><div><b>function</b> <strong>makeItReal</strong>() {</div><div class="indent"><b>return</b> creator + <strong>".build"</strong>;</div><div>}</div><br><div style="color:#70e5d2">▍ creating something new...</div></div><div class="codefoot">WYTHUK / WORKSPACE</div></div></div>
-<section class="wrap content" id="projects"><div class="head reveal"><div><div class="kicker">01 / КАТАЛОГ</div><h2>Проекты<span class="accent">.</span></h2></div><div class="note">Разработки, приложения и эксперименты — в одном каталоге.</div></div>
-<div class="filters reveal" role="group" aria-label="Категории"><button class="filter active" data-kind="all">Все</button><button class="filter" data-kind="apps">Приложения</button><button class="filter" data-kind="tools">Инструменты</button><button class="filter" data-kind="labs">Эксперименты</button></div>
-<div class="grid" id="grid"><div class="empty"><strong>Каталог готов к новым проектам</strong>Карточки появятся здесь по мере добавления разработок.</div></div></section>
-<section class="wrap content" id="about"><div class="head reveal"><div><div class="kicker">02 / О ПРОЕКТЕ</div><h2>Место для <span class="gradient">идей.</span></h2></div></div><div class="about reveal"><article><h3>О портале</h3><p>WyTHuK — личная точка входа в проекты и разработки. Здесь постепенно собираются полезные приложения, небольшие инструменты и технические эксперименты.</p></article><article><h3>Принцип простой</h3><p>Меньше лишнего. Больше работающих решений, понятной навигации и аккуратного интерфейса.</p><div class="tags"><span>PROJECTS</span><span>TOOLS</span><span>EXPERIMENTS</span><span>OPEN MIND</span></div></article></div></section></main>
-<footer><div class="wrap foot"><span class="brand">WyTHuK<span>.</span></span><span>Личный проектный портал · <span id="year"></span></span><a href="#home">Наверх ↑</a></div></footer>
-<script>
-const menu=document.querySelector('#menu'),links=document.querySelector('#links');menu.addEventListener('click',()=>{let o=links.classList.toggle('open');menu.textContent=o?'✕':'☰';menu.setAttribute('aria-expanded',String(o))});links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');menu.textContent='☰';menu.setAttribute('aria-expanded','false')}));document.querySelector('#year').textContent=new Date().getFullYear();
-const filters=[...document.querySelectorAll('.filter')];filters.forEach(b=>b.addEventListener('click',()=>{filters.forEach(x=>x.classList.toggle('active',x===b));document.querySelector('#grid').innerHTML='<div class="empty"><strong>Каталог готов к новым проектам</strong>Карточки появятся здесь по мере добавления разработок.</div>'}));
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(x=>io.observe(x));
-</script></body></html>
+:root{color-scheme:dark;--bg:#080b12;--panel:#111a29;--text:#f4f7fb;--muted:#91a0b5;--line:#ffffff18;--a:#70e5d2}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+body{display:flex;flex-direction:column;min-height:100dvh}
+header{height:64px;flex:0 0 64px;border-bottom:1px solid var(--line);background:#080b12f2;display:flex;align-items:center;justify-content:space-between;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));gap:16px}
+.brand{font-weight:950;letter-spacing:.14em;font-size:19px;text-decoration:none;color:var(--text)}
+.brand span{color:var(--a)}
+.heading{display:flex;align-items:center;gap:12px}
+h1{font-size:15px;margin:0;font-weight:750}
+.pill{font-size:10px;letter-spacing:.12em;color:var(--a);border:1px solid #70e5d244;background:#70e5d20d;border-radius:99px;padding:5px 9px}
+.actions{display:flex;gap:8px}
+a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:12px;font-weight:700;white-space:nowrap}
+a.btn.primary{background:var(--a);color:#071310;border-color:var(--a)}
+main{flex:1;min-height:0;display:flex;flex-direction:column;padding:14px;gap:12px}
+.intro{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.intro p{margin:0;color:var(--muted);font-size:12px}
+.frame-wrap{position:relative;flex:1;min-height:360px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#0d1420}
+iframe{display:block;width:100%;height:100%;min-height:360px;border:0;background:#0d1420}
+footer{padding:9px 16px calc(9px + env(safe-area-inset-bottom));text-align:center;color:#718096;font-size:10px;border-top:1px solid var(--line)}
+@media(max-width:560px){header{height:58px;flex-basis:58px;padding-left:12px;padding-right:12px}.brand{font-size:16px}.heading{gap:8px}h1{font-size:13px}.pill{display:none}main{padding:9px;gap:8px}.intro p{font-size:11px}.intro .btn{padding:7px 9px;font-size:11px}.frame-wrap,iframe{min-height:300px}footer{font-size:9px}}
+@media(max-width:380px){.intro p{max-width:180px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="heading"><a class="brand" href="./">WyTHuK<span>.</span></a><h1>Игры</h1><span class="pill">GAME HUB</span></div>
+  <div class="actions"><a class="btn primary" href="https://sausi-7.github.io/games/" target="_blank" rel="noopener">Открыть отдельно ↗</a></div>
+</header>
+<main>
+  <div class="intro"><p>Браузерные игры. Управление касаниями на Android.</p><a class="btn" href="https://github.com/sausi-7/games" target="_blank" rel="noopener">Исходный код</a></div>
+  <div class="frame-wrap"><iframe src="https://sausi-7.github.io/games/" title="Коллекция браузерных игр" loading="eager" allow="fullscreen; gamepad" allowfullscreen></iframe></div>
+</main>
+<footer>WyTHuK · Игры для телефона и компьютера</footer>
+</body>
+</html>
