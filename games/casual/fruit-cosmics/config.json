@@ -27,7 +27,7 @@
   "ui": {
     "completed": "assets/completed.png",
     "gameOver": "assets/gameover.png",
-    "htp": "assets/htp.png",
+    "htp": "assets/http.png",
     "next": "assets/next.png",
     "replay_level": "assets/replay_level.png",
     "replay": "assets/replay.png",
