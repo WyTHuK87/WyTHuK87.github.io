@@ -11,11 +11,9 @@
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 75% -10%,#25366a 0,transparent 38%),var(--bg);color:var(--text);font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
 .wrap{width:min(1120px,calc(100% - 40px));margin:auto}
-header{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}
+header{height:76px;display:flex;align-items:center;justify-content:flex-start;border-bottom:1px solid #ffffff12}
 .brand{font-weight:900;letter-spacing:.16em;font-size:20px;color:var(--text);text-decoration:none}
 .brand span{color:var(--cyan)}
-header a:last-child{color:var(--muted);font-size:14px;text-decoration:none}
-header a:last-child:hover{color:var(--cyan)}
 .hero{padding:90px 0 64px;max-width:760px}
 .eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:.17em;text-transform:uppercase}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 15px var(--cyan)}
@@ -29,7 +27,6 @@ h1{font-size:clamp(48px,8vw,88px);line-height:.98;letter-spacing:-.065em;margin:
 <div class="wrap">
 <header>
 <a class="brand" href="#">WyTHuK<span>.</span></a>
-<a href="https://github.com/WyTHuK87" target="_blank" rel="noopener">GitHub ↗</a>
 </header>
 <main>
 <section class="hero">
