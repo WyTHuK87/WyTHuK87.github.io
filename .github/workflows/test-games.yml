@@ -1,0 +1,35 @@
+name: Test browser games
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/test-games.yml'
+      - '.github/scripts/test-games.mjs'
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install browser
+        run: |
+          npm init -y
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Test every game on a mobile viewport
+        run: node .github/scripts/test-games.mjs
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: games-browser-report
+          path: test-results/games-report.json
+          if-no-files-found: warn
