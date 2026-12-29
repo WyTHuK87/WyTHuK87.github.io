@@ -26,7 +26,7 @@ dialog{width:min(100%,1100px);height:min(92dvh,850px);max-width:none;max-height:
 <body>
 <header><a class="brand" href="./">WyTHuK<span>.</span></a><div class="topnote">БРАУЗЕРНЫЕ ИГРЫ · ANDROID FRIENDLY</div></header>
 <main>
-<section class="hero"><div><div class="eyebrow">GAME HUB / PLAY ANYWHERE</div><h1><span class="gradient">Играй.</span> Где угодно.</h1><p class="sub">Подборка браузерных игр для телефона и компьютера. Ищи по названию, выбирай жанр и запускай прямо здесь.</p></div><div class="countbox"><b id="total">24</b><span>ИГР В КАТАЛОГЕ</span></div></section>
+<section class="hero"><div><div class="eyebrow">GAME HUB / PLAY ANYWHERE</div><h1><span class="gradient">Играй.</span> Где угодно.</h1><p class="sub">Подборка браузерных игр для телефона и компьютера. Ищи по названию, выбирай жанр и запускай прямо здесь.</p></div><div class="countbox"><b id="total">…</b><span>ИГР В КАТАЛОГЕ</span></div></section>
 <section aria-label="Каталог игр">
 <div class="controls"><label class="searchbox"><span>⌕</span><input id="search" type="search" placeholder="Найти игру..." autocomplete="off" aria-label="Поиск игр"></label><select class="sort" id="sort" aria-label="Сортировка"><option value="popular">Сначала популярные</option><option value="az">По названию А–Я</option><option value="za">По названию Я–А</option></select></div>
 <div class="filters" id="filters" aria-label="Фильтр по жанру">
@@ -35,54 +35,74 @@ dialog{width:min(100%,1100px);height:min(92dvh,850px);max-width:none;max-height:
 <div class="grid" id="grid" aria-live="polite"></div>
 </section>
 </main>
-<footer>WyTHuK · Игры для телефона и компьютера</footer>
+<footer>WyTHuK · 142 игры · Исходники размещены локально · MIT</footer>
 <dialog id="player"><div class="modalhead"><strong id="playingTitle">Игра</strong><div class="modalactions"><button id="newTab">↗ Отдельно</button><button id="full">⛶ На весь экран</button><button id="close">✕ Закрыть</button></div></div><div class="modalbody" id="playerBody"></div></dialog>
 <script>
-const BASE='https://sausi-7.github.io/games/';
-const games=[
-{id:'2048',name:'2048',cat:'puzzle',icon:'🔢',desc:'Объединяй одинаковые числа и доберись до 2048.',path:'games/puzzle/2048/index.html',tags:'числа логика свайпы'},
-{id:'sudoku',name:'Sudoku',cat:'puzzle',icon:'🧩',desc:'Классическая числовая головоломка 9×9.',path:'games/puzzle/sudoku/index.html',tags:'цифры логика'},
-{id:'tetris',name:'Tetris',cat:'puzzle',icon:'🧱',desc:'Собирай линии из падающих фигур.',path:'games/puzzle/tetris/index.html',tags:'блоки фигуры'},
-{id:'colour-pour',name:'Colour Pour',cat:'puzzle',icon:'🧪',desc:'Распредели цвета по отдельным колбам.',path:'games/puzzle/colour-pour/index.html',tags:'цвета сортировка'},
-{id:'connected',name:'Connected',cat:'puzzle',icon:'🔗',desc:'Соедини точки, не пересекая линии.',path:'games/puzzle/connected/index.html',tags:'линии логика'},
-{id:'slide-puzzle',name:'Slide Puzzle',cat:'puzzle',icon:'🔲',desc:'Собери картинку, передвигая плитки.',path:'games/puzzle/slide-puzzle/index.html',tags:'плитки пазл'},
-{id:'memory-cards',name:'Memory Cards',cat:'puzzle',icon:'🃏',desc:'Открывай карточки и находи пары.',path:'games/puzzle/memory-cards/index.html',tags:'память карточки'},
-{id:'cargo-stack',name:'Cargo Stack',cat:'puzzle',icon:'📦',desc:'Разложи груз так, чтобы всё поместилось.',path:'games/puzzle/cargo-stack/index.html',tags:'блоки сортировка'},
-{id:'snake',name:'Snake',cat:'arcade',icon:'🐍',desc:'Собирай бонусы и не сталкивайся с собой.',path:'games/arcade/snake/index.html',tags:'змейка свайпы'},
-{id:'flappy',name:'Flappy',cat:'arcade',icon:'🐤',desc:'Касайся экрана, чтобы пролетать между трубами.',path:'games/arcade/flappy/index.html',tags:'тап реакция'},
-{id:'crossy-road',name:'Crossy Road',cat:'arcade',icon:'🐸',desc:'Перебирайся через дороги, реки и пути.',path:'games/arcade/crossy-road/index.html',tags:'свайпы реакция'},
-{id:'balance-stack',name:'Balance Stack',cat:'arcade',icon:'🏗️',desc:'Ставь блоки ровно и строй высокую башню.',path:'games/arcade/balance-stack/index.html',tags:'башня точность'},
-{id:'tap-target',name:'Tap Target',cat:'arcade',icon:'🎯',desc:'Успевай нажимать на появляющиеся цели.',path:'games/arcade/tap-target/index.html',tags:'тап скорость'},
-{id:'shape-collector',name:'Shape Collector',cat:'arcade',icon:'🔷',desc:'Лови фигуры нужного цвета и формы.',path:'games/arcade/shape-collector/index.html',tags:'формы цвет'},
-{id:'doodle-jump',name:'Doodle Jump',cat:'platform',icon:'🚀',desc:'Прыгай по платформам всё выше и выше.',path:'games/platformer/doodle-jump/index.html',tags:'прыжки платформы'},
-{id:'basketball',name:'Basketball',cat:'sports',icon:'🏀',desc:'Попади мячом в баскетбольное кольцо.',path:'games/sports/basketball/index.html',tags:'мяч спорт'},
-{id:'bowling',name:'Bowling',cat:'sports',icon:'🎳',desc:'Сбивай кегли и набирай очки.',path:'games/sports/bowling/index.html',tags:'кегли спорт'},
-{id:'cricket-123',name:'Cricket 1-2-3',cat:'sports',icon:'🏏',desc:'Отбивай мячи и набирай очки.',path:'games/sports/cricket-123/index.html',tags:'крикет спорт'},
-{id:'football',name:'Football',cat:'sports',icon:'⚽',desc:'Забивай голы в коротких матчах.',path:'games/sports/football/index.html',tags:'футбол спорт'},
-{id:'table-tennis',name:'Table Tennis',cat:'sports',icon:'🏓',desc:'Перекидывай мяч через сетку.',path:'games/sports/table-tennis/index.html',tags:'пинг понг спорт'},
-{id:'chess',name:'Chess',cat:'board',icon:'♟️',desc:'Классические шахматы против компьютера.',path:'games/board/chess/index.html',tags:'шахматы стратегия'},
-{id:'tic-tac-toe',name:'Tic-Tac-Toe',cat:'board',icon:'⭕',desc:'Крестики-нолики: против компьютера или вдвоём.',path:'games/board/tic-tac-toe/index.html',tags:'крестики нолики'},
-{id:'rock-paper-scissors',name:'Камень, ножницы, бумага',cat:'board',icon:'✊',desc:'Быстрая партия против компьютера.',path:'games/board/rock-paper-scissors/index.html',tags:'классика'},
-{id:'quiz',name:'Quiz',cat:'words',icon:'💡',desc:'Проверь эрудицию в короткой викторине.',path:'games/word-quiz/quiz/index.html',tags:'вопросы знания'},
-{id:'wordle',name:'Wordlee',cat:'words',icon:'🔤',desc:'Угадай слово за шесть попыток.',path:'games/word-quiz/wordle/index.html',tags:'слова буквы'},
-{id:'words-of-wonder',name:'Words of Wonder',cat:'words',icon:'📚',desc:'Составляй слова из набора букв.',path:'games/word-quiz/words-of-wonder/index.html',tags:'слова буквы'},
-{id:'bubble-pop',name:'Bubble Pop',cat:'casual',icon:'🫧',desc:'Лопай группы пузырьков одного цвета.',path:'games/casual/bubble-pop/index.html',tags:'цвета расслабиться'},
-{id:'fruit-merge',name:'Fruit Merge',cat:'casual',icon:'🍉',desc:'Соединяй одинаковые фрукты и открывай новые.',path:'games/casual/fruit-merge/index.html',tags:'фрукты объединение'}
-];
-const labels={puzzle:'Головоломки',arcade:'Аркада',sports:'Спорт',board:'Настольная',casual:'Казуальная',words:'Слова и викторины',platform:'Платформер'};
-const grid=document.querySelector('#grid'),search=document.querySelector('#search'),sort=document.querySelector('#sort'),resultText=document.querySelector('#resultText'),total=document.querySelector('#total');
-let category='all',currentUrl='';
-total.textContent=games.length;
-function render(){const q=search.value.trim().toLocaleLowerCase('ru');let list=games.filter(g=>(category==='all'||g.cat===category)&&(!q||(g.name+' '+g.desc+' '+g.tags+' '+labels[g.cat]).toLocaleLowerCase('ru').includes(q)));if(sort.value==='az')list.sort((a,b)=>a.name.localeCompare(b.name));if(sort.value==='za')list.sort((a,b)=>b.name.localeCompare(a.name));resultText.textContent='Найдено: '+list.length+' из '+games.length;grid.innerHTML='';if(!list.length){grid.innerHTML='<div class="empty"><b>Ничего не найдено</b>Попробуй изменить запрос или выбрать другой жанр.</div>';return}for(const g of list){const card=document.createElement('article');card.className='game';const icon=document.createElement('div');icon.className='emoji';icon.textContent=g.icon;const title=document.createElement('h2');title.textContent=g.name;const desc=document.createElement('p');desc.textContent=g.desc;const bottom=document.createElement('div');bottom.className='gamebottom';const tag=document.createElement('span');tag.className='tag';tag.textContent=labels[g.cat];const btn=document.createElement('button');btn.className='play';btn.textContent='Играть ↗';btn.addEventListener('click',()=>openGame(g));bottom.append(tag,btn);card.append(icon,title,desc,bottom);grid.append(card)}}
-function openGame(g){currentUrl=BASE+g.path;document.querySelector('#playingTitle').textContent=g.name;document.querySelector('#playerBody').innerHTML='';const frame=document.createElement('iframe');frame.src=currentUrl;frame.title=g.name;frame.allow='fullscreen; gamepad';frame.allowFullscreen=true;document.querySelector('#playerBody').append(frame);document.querySelector('#player').showModal()}
-document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));category=b.dataset.category;render()}));
-search.addEventListener('input',render);sort.addEventListener('change',render);
-document.querySelector('#close').addEventListener('click',()=>document.querySelector('#player').close());
+const grid=document.querySelector('#grid');
+const search=document.querySelector('#search');
+const sort=document.querySelector('#sort');
+const resultText=document.querySelector('#resultText');
+const total=document.querySelector('#total');
+const filters=document.querySelector('#filters');
+const player=document.querySelector('#player');
+const playerBody=document.querySelector('#playerBody');
+const categoryNames={puzzle:'Головоломки',arcade:'Аркады',shooter:'Стрелялки',racing:'Гонки',sports:'Спорт',platformer:'Платформеры',casual:'Казуальные',board:'Настольные','word-quiz':'Слова и викторины','3d':'3D'};
+const categoryEmoji={puzzle:'🧩',arcade:'🕹️',shooter:'🎯',racing:'🏎️',sports:'⚽',platformer:'🏃',casual:'🎈',board:'♟️','word-quiz':'📝','3d':'🌐'};
+const emojiBySlug={'2048':'🔢',snake:'🐍',tetris:'🧱',sudoku:'🔢',chess:'♟️',flappy:'🐤',pacman:'👻',wordle:'🔤','rock-paper-scissors':'✊','tic-tac-toe':'⭕','crossy-road':'🐸','doodle-jump':'🚀',football:'⚽',basketball:'🏀',bowling:'🎳','bubble-pop':'🫧','bubble-shooter':'🫧','fruit-merge':'🍉',memory:'🧠','memory-cards':'🃏','car-race':'🏎️','cut-rope':'✂️',connected:'🔗','colour-pour':'🧪','cargo-stack':'📦','table-tennis':'🏓',quiz:'💡','words-of-wonder':'📚',penalty:'🥅',ludo:'🎲',cooking:'🍳',archer:'🏹'};
+let games=[],category='all',currentUrl='';
+function makeFilters(categories){
+  filters.innerHTML='';
+  const all=document.createElement('button');all.className='filter active';all.dataset.category='all';all.textContent='Все игры';filters.append(all);
+  categories.forEach(c=>{const b=document.createElement('button');b.className='filter';b.dataset.category=c.id;b.textContent=(categoryEmoji[c.id]||'🎮')+' '+(categoryNames[c.id]||c.label);filters.append(b)});
+  filters.addEventListener('click',e=>{const b=e.target.closest('.filter');if(!b)return;category=b.dataset.category;filters.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));render()});
+}
+function render(){
+  const q=search.value.trim().toLocaleLowerCase('ru');
+  let list=games.filter(g=>(category==='all'||g.category===category)&&(!q||(g.name+' '+g.description+' '+(g.tags||[]).join(' ')+' '+(categoryNames[g.category]||'')).toLocaleLowerCase('ru').includes(q)));
+  if(sort.value==='az')list.sort((a,b)=>a.name.localeCompare(b.name,'ru'));
+  if(sort.value==='za')list.sort((a,b)=>b.name.localeCompare(a.name,'ru'));
+  resultText.textContent='Найдено: '+list.length+' из '+games.length;
+  grid.innerHTML='';
+  if(!list.length){const empty=document.createElement('div');empty.className='empty';const b=document.createElement('b');b.textContent='Ничего не найдено';empty.append(b,document.createTextNode('Попробуй изменить запрос или выбрать другой жанр.'));grid.append(empty);return}
+  list.forEach(g=>{
+    const card=document.createElement('article');card.className='game';
+    const icon=document.createElement('div');icon.className='emoji';icon.textContent=emojiBySlug[g.slug]||categoryEmoji[g.category]||'🎮';
+    const title=document.createElement('h2');title.textContent=g.name;
+    const desc=document.createElement('p');desc.textContent=g.description||'Браузерная игра. Запускай и играй!';
+    const bottom=document.createElement('div');bottom.className='gamebottom';
+    const tag=document.createElement('span');tag.className='tag';tag.textContent=categoryNames[g.category]||g.category;
+    const btn=document.createElement('button');btn.className='play';btn.textContent='Играть ↗';btn.addEventListener('click',()=>openGame(g));
+    bottom.append(tag,btn);card.append(icon,title,desc,bottom);grid.append(card);
+  });
+}
+function openGame(g){
+  currentUrl='./'+g.path;
+  document.querySelector('#playingTitle').textContent=g.name;
+  playerBody.innerHTML='';
+  const frame=document.createElement('iframe');frame.src=currentUrl;frame.title=g.name;frame.allow='fullscreen; gamepad';frame.allowFullscreen=true;
+  playerBody.append(frame);player.showModal();
+}
+document.querySelector('#close').addEventListener('click',()=>player.close());
 document.querySelector('#newTab').addEventListener('click',()=>{if(currentUrl)window.open(currentUrl,'_blank','noopener')});
-document.querySelector('#full').addEventListener('click',()=>{const f=document.querySelector('#playerBody iframe');if(f?.requestFullscreen)f.requestFullscreen();else if(f?.webkitRequestFullscreen)f.webkitRequestFullscreen()});
-document.querySelector('#player').addEventListener('close',()=>document.querySelector('#playerBody').innerHTML='');
-document.addEventListener('keydown',e=>{if(e.key==='/'&&!document.querySelector('#player').open){e.preventDefault();search.focus()}});
-render();
+document.querySelector('#full').addEventListener('click',()=>{const f=playerBody.querySelector('iframe');if(f?.requestFullscreen)f.requestFullscreen();else if(f?.webkitRequestFullscreen)f.webkitRequestFullscreen()});
+player.addEventListener('close',()=>{playerBody.innerHTML='';currentUrl=''});
+search.addEventListener('input',render);sort.addEventListener('change',render);
+document.addEventListener('keydown',e=>{if(e.key==='/'&&!player.open){e.preventDefault();search.focus()}});
+(async()=>{
+  try{
+    const response=await fetch('./games/registry.json',{cache:'no-store'});
+    if(!response.ok)throw new Error('registry '+response.status);
+    const registry=await response.json();
+    games=registry.games||[];
+    total.textContent=games.length;
+    makeFilters(registry.categories||[]);
+    render();
+  }catch(error){
+    total.textContent='—';
+    grid.innerHTML='<div class="empty"><b>Не удалось загрузить каталог</b>Обнови страницу чуть позже.</div>';
+    resultText.textContent='Ошибка загрузки';
+  }
+})();
 </script>
 </body>
 </html>
