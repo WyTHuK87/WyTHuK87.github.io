@@ -133,19 +133,6 @@
       "description": "Переключай гравитацию, чтобы обходить ловушки."
     },
     {
-      "slug": "archer",
-      "name": "Лучник",
-      "category": "sports",
-      "path": "games/sports/archer/index.html",
-      "tech": "html",
-      "tags": [
-        "bow",
-        "aim",
-        "precision"
-      ],
-      "description": "Натягивай тетиву, целься и попадай точно в мишень."
-    },
-    {
       "slug": "balance-stack",
       "name": "Башня из блоков",
       "category": "arcade",
@@ -1250,18 +1237,6 @@
       "description": "Рисуй мостики-палки, чтобы преодолевать пропасти."
     },
     {
-      "slug": "stick-toss",
-      "name": "Метание палок",
-      "category": "arcade",
-      "path": "games/arcade/stick-toss/index.html",
-      "tech": "phaser",
-      "tags": [
-        "aim",
-        "spin"
-      ],
-      "description": "Бросай палки в движущуюся мишень."
-    },
-    {
       "slug": "straight-rush",
       "name": "Рывок вперёд",
       "category": "racing",
@@ -1489,18 +1464,6 @@
         "quick"
       ],
       "description": "Пробивай пенальти один на один с вратарём."
-    },
-    {
-      "slug": "swipe-assassin",
-      "name": "Молниеносный свайп",
-      "category": "arcade",
-      "path": "games/arcade/swipe-assassin/index.html",
-      "tech": "html",
-      "tags": [
-        "swipe",
-        "slash"
-      ],
-      "description": "Свайпами отражай появляющиеся угрозы."
     },
     {
       "slug": "level-devil",
