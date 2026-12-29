@@ -50,8 +50,7 @@
     "lvlbox": "assets/lvlbox.png",
     "next": "assets/next.png",
     "scorebar": "assets/scorebar.png",
-    "replay_level": "assets/replay_level.png",
-    "player": "assets/player.png"
+    "replay_level": "assets/replay_level.png"
   },
   "audio": {
     "bgm": "assets/bgm.mp3",
