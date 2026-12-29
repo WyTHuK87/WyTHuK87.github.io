@@ -15,7 +15,7 @@
  </div>
  <div class="bottom"><div class="panel hint" id="hint">Собирай мусор, отвози его на главную базу и сдавай за монеты.</div><div class="actions"><button class="btn" id="sell">🪙 Сдать мусор</button><button class="btn primary" id="collect">♻️ Собрать</button></div></div>
 </div>
-<button class="btn" id="workshop" style="position:fixed;top:108px;right:14px;z-index:8;pointer-events:auto;display:none">🔧 Мастерская</button><div id="shopPanel" style="display:none;position:fixed;inset:0;z-index:30;background:#071317e8;align-items:center;justify-content:center;padding:18px;pointer-events:auto"><div style="background:#172b2b;border:1px solid #a9e7c4;border-radius:18px;padding:18px;width:min(420px,100%);color:white"><h2>🔧 Мастерская</h2><p id="shopStatus">Монеты: 0</p><p>⚡ Скорость +20% <button id="buySpeed">30 🪙</button></p><p>📦 Контейнер +15 <button id="buyCapacity">25 🪙</button></p><p>🛸 Дрон-помощник <button id="buyDrone">70 🪙</button></p><p>🛒 Грузовая тележка <button id="buyCart">55 🪙</button></p><button id="closeShop">Закрыть</button></div></div><div class="joystick" id="joy"><div class="stick" id="stick"></div></div><div class="toast" id="toast"></div>
+<button class="btn" id="workshop" style="position:fixed;top:108px;right:14px;z-index:8;pointer-events:auto;display:none">🔧 Мастерская</button><div id="shopPanel" style="display:none;position:fixed;inset:0;z-index:30;background:#071317e8;align-items:center;justify-content:center;padding:18px;pointer-events:auto"><div style="background:#172b2b;border:1px solid #a9e7c4;border-radius:18px;padding:18px;width:min(420px,100%);color:white"><h2>🔧 Мастерская</h2><p id="shopStatus">Монеты: 0</p><p>⚡ Скорость робота <small id="speedLevel">0/5</small> <button id="buySpeed">30 🪙</button></p><p>📦 Контейнер робота <small id="capacityLevel">0/5</small> <button id="buyCapacity">25 🪙</button></p><p>🛸 Дрон <small id="droneLevel">Не куплен</small> <button id="buyDrone">70 🪙</button></p><p>🛒 Грузовая тележка <small id="cartLevel">Не куплена</small> <button id="buyCart">55 🪙</button></p><button id="closeShop">Закрыть</button></div></div><div class="joystick" id="joy"><div class="stick" id="stick"></div></div><div class="toast" id="toast"></div>
 <div id="start"><div class="card"><div class="eyebrow">МИССИЯ ПО СПАСЕНИЮ ПЛАНЕТЫ</div><h1>Спаси последнюю планету</h1><p>Долина завалена отходами. Собирай мусор, возвращайся на главную базу и обменивай его на монеты.</p><p>⌨️ WASD / стрелки · 📱 сенсорный джойстик</p><button class="startbtn" id="begin">НАЧАТЬ ВОССТАНОВЛЕНИЕ</button></div></div>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
@@ -71,23 +71,66 @@ for(const zone of zones){const marker=new THREE.Group();marker.position.set(zone
 function updateZone(){for(const z of zones){if(delivered>=z.need&&!z.spawned){z.spawned=true;for(let i=0;i<16;i++)addTrash(z.x+(Math.random()-.5)*z.r*1.5,z.z+(Math.random()-.5)*z.r*1.5);toast("Открыта новая территория: "+z.name+"!")}if(z.marker)z.marker.children[0].material.color.setHex(delivered>=z.need?0x9fe58b:0x665f50)}}
 const trash=[];function addTrash(x,z){const g=new THREE.Group();const type=Math.random()<.22?3:Math.floor(Math.random()*3);let mesh=new THREE.Mesh(type===0?new THREE.CylinderGeometry(.22,.25,.48,8):type===1?new THREE.BoxGeometry(.42,.32,.38):new THREE.DodecahedronGeometry(.28,0),trashMats[type]);mesh.position.y=.23;mesh.rotation.set(Math.random(),Math.random(),Math.random());mesh.castShadow=true;g.add(mesh);g.position.set(x,0,z);g.userData.kind=type;scene.add(g);trash.push(g)}
 for(let i=0;i<34;i++){let x,z;do{x=(Math.random()-.5)*32;z=(Math.random()-.5)*32}while(Math.hypot(x,z)<4);addTrash(x,z)}
-let scrap=0,coins=0,totalCollected=0,delivered=0;let move={x:0,z:0},keys={};let started=false;let driveSpeed=5,capacity=12,drone=null,cart=null,droneCargo=0,droneTarget=null,droneMode="search";let saveClock=0,dronePickupTimer=0;const SAVE_KEY="wythuk_planet_rescue_v2";
+let scrap=0,coins=0,totalCollected=0,delivered=0;let move={x:0,z:0},keys={};let started=false;let driveSpeed=5,capacity=12,drone=null,cart=null,droneCargo=0,droneTarget=null,droneMode="search";let saveClock=0,dronePickupTimer=0;let speedLevel=0,capacityLevel=0,droneLevel=0,cartLevel=0;const MAX_LEVEL=5;const SAVE_KEY="wythuk_planet_rescue_v3";
 function hud(){ $('scrap').textContent=scrap;$('coins').textContent=coins;$('tankInfo').textContent=scrap>=capacity?"Бак полон · "+scrap+"/"+capacity:"Бак: "+scrap+"/"+capacity;$('tankFill').style.width=Math.min(100,scrap/capacity*100)+"%";$('tankBar').classList.toggle("full",scrap>=capacity);updateWorkshopAvailability();$('progress').style.width=Math.min(100,delivered/30*100)+'%';$('missionText').textContent='Сдано на базе: '+delivered+'/30 единиц';$('missionTitle').textContent=delivered>=30?'База снабжена! Продолжай сбор':'Миссия: очистить долину';}
 
-function updateWorkshopAvailability(){const ready=coins>=30||coins>=25||(!drone&&coins>=70)||(!cart&&coins>=55);$("workshop").classList.toggle("affordable",ready)}
-function workshopRefresh(){$('shopStatus').textContent='Монеты: '+coins+' · Груз: '+scrap+'/'+capacity;$('buySpeed').disabled=coins<30;$('buyCapacity').disabled=coins<25;$('buyDrone').disabled=coins<70||!!drone;$('buyCart').disabled=coins<55||!!cart;updateWorkshopAvailability()}
+function upgradeCost(kind){
+ if(kind==="speed")return 30+speedLevel*25;
+ if(kind==="capacity")return 25+capacityLevel*20;
+ if(kind==="drone")return drone?90+droneLevel*45:70;
+ return cart?45+cartLevel*30:55;
+}
+function updateWorkshopAvailability(){
+ const ready=(speedLevel<MAX_LEVEL&&coins>=upgradeCost("speed"))||
+ (capacityLevel<MAX_LEVEL&&coins>=upgradeCost("capacity"))||
+ ((!drone||droneLevel<MAX_LEVEL)&&coins>=upgradeCost("drone"))||
+ ((!cart||cartLevel<MAX_LEVEL)&&coins>=upgradeCost("cart"));
+ $("workshop").classList.toggle("affordable",ready);
+}
+function setUpgradeButton(id,kind,level,owned){
+ const btn=$(id),capped=owned&&level>=MAX_LEVEL;
+ btn.textContent=capped?"Максимум":upgradeCost(kind)+" 🪙";
+ btn.disabled=capped||coins<upgradeCost(kind);
+}
+function workshopRefresh(){
+ $('shopStatus').textContent='Монеты: '+coins+' · Груз: '+scrap+'/'+capacity;
+ $('speedLevel').textContent=speedLevel+'/'+MAX_LEVEL;
+ $('capacityLevel').textContent=capacityLevel+'/'+MAX_LEVEL;
+ $('droneLevel').textContent=drone?droneLevel+'/'+MAX_LEVEL:'Не куплен';
+ $('cartLevel').textContent=cart?cartLevel+'/'+MAX_LEVEL:'Не куплена';
+ setUpgradeButton('buySpeed','speed',speedLevel,true);
+ setUpgradeButton('buyCapacity','capacity',capacityLevel,true);
+ setUpgradeButton('buyDrone','drone',droneLevel,!!drone);
+ setUpgradeButton('buyCart','cart',cartLevel,!!cart);
+ updateWorkshopAvailability();
+}
 function spawnDrone(){if(drone)return;drone=new THREE.Group();drone.position.set(basePos.x,2.4,basePos.z);const core=new THREE.Mesh(new THREE.SphereGeometry(.25,12,10),mat(0x9eb7aa));const ring=new THREE.Mesh(new THREE.TorusGeometry(.36,.05,8,20),mat(0x5c7774));ring.rotation.x=Math.PI/2;drone.add(core,ring);const scan=new THREE.Mesh(new THREE.ConeGeometry(.48,2.3,18,1,true),new THREE.MeshBasicMaterial({color:0x9ee9cf,transparent:true,opacity:.16,side:THREE.DoubleSide,depthWrite:false}));scan.position.y=-1.25;scan.rotation.x=Math.PI;drone.add(scan);const cargoRing=new THREE.Mesh(new THREE.TorusGeometry(.48,.045,7,24),mat(0xe4c96e));cargoRing.rotation.x=Math.PI/2;cargoRing.position.y=-.12;drone.add(cargoRing);drone.userData.scan=scan;drone.userData.cargoRing=cargoRing;scene.add(drone)}
 function spawnCart(){if(cart)return;cart=new THREE.Group();const box=new THREE.Mesh(new THREE.BoxGeometry(1,.65,.8),mat(0x526d69));box.position.y=.6;cart.add(box);for(const x of [-.45,.45])for(const z of [-.35,.35]){const w=new THREE.Mesh(new THREE.CylinderGeometry(.17,.17,.1,12),mat(0x202a2d));w.rotation.z=Math.PI/2;w.position.set(x,.22,z);cart.add(w)}scene.add(cart)}
-function saveProgress(){try{localStorage.setItem(SAVE_KEY,JSON.stringify({version:2,scrap,coins,delivered,totalCollected,driveSpeed,capacity,hasDrone:!!drone,hasCart:!!cart,droneCargo,player:{x:player.position.x,z:player.position.z}}))}catch(e){}}
-function loadProgress(){try{const p=JSON.parse(localStorage.getItem(SAVE_KEY)||"null");if(!p||p.version!==2)return;scrap=Math.max(0,Math.min(Number(p.scrap)||0,500));coins=Math.max(0,Number(p.coins)||0);delivered=Math.max(0,Number(p.delivered)||0);for(const z of zones)z.spawned=delivered>=z.need;totalCollected=Math.max(0,Number(p.totalCollected)||0);driveSpeed=Math.max(5,Math.min(Number(p.driveSpeed)||5,12));capacity=Math.max(12,Math.min(Number(p.capacity)||12,100));droneCargo=Math.max(0,Math.min(Number(p.droneCargo)||0,5));if(p.hasDrone)spawnDrone();if(p.hasCart)spawnCart();if(p.player&&Number.isFinite(p.player.x)&&Number.isFinite(p.player.z)){player.position.x=THREE.MathUtils.clamp(p.player.x,-42,42);player.position.z=THREE.MathUtils.clamp(p.player.z,-42,42)}hud();workshopRefresh()}catch(e){}}
+function saveProgress(){try{localStorage.setItem(SAVE_KEY,JSON.stringify({version:3,scrap,coins,delivered,totalCollected,driveSpeed,capacity,hasDrone:!!drone,hasCart:!!cart,droneCargo,speedLevel,capacityLevel,droneLevel,cartLevel,player:{x:player.position.x,z:player.position.z}}))}catch(e){}}
+function loadProgress(){try{
+ const p=JSON.parse(localStorage.getItem(SAVE_KEY)||localStorage.getItem("wythuk_planet_rescue_v2")||"null");
+ if(!p||![2,3].includes(p.version))return;
+ scrap=Math.max(0,Math.min(Number(p.scrap)||0,500));coins=Math.max(0,Number(p.coins)||0);delivered=Math.max(0,Number(p.delivered)||0);
+ for(const z of zones)z.spawned=delivered>=z.need;
+ totalCollected=Math.max(0,Number(p.totalCollected)||0);
+ speedLevel=p.speedLevel!=null?Math.max(0,Math.min(MAX_LEVEL,Number(p.speedLevel)||0)):Math.max(0,Math.min(MAX_LEVEL,Math.round(((Number(p.driveSpeed)||5)/5-1)/.15)));
+ capacityLevel=p.capacityLevel!=null?Math.max(0,Math.min(MAX_LEVEL,Number(p.capacityLevel)||0)):Math.max(0,Math.min(MAX_LEVEL,Math.round(((Number(p.capacity)||12)-12-(p.hasCart?25:0))/15)));
+ droneLevel=Math.max(0,Math.min(MAX_LEVEL,Number(p.droneLevel)||0));
+ cartLevel=Math.max(0,Math.min(MAX_LEVEL,Number(p.cartLevel)||0));
+ driveSpeed=5*Math.pow(1.15,speedLevel);capacity=12+capacityLevel*15+(p.hasCart?25+cartLevel*15:0);
+ droneCargo=Math.max(0,Math.min(Number(p.droneCargo)||0,5+droneLevel));
+ if(p.hasDrone)spawnDrone();if(p.hasCart)spawnCart();
+ if(p.player&&Number.isFinite(p.player.x)&&Number.isFinite(p.player.z)){player.position.x=THREE.MathUtils.clamp(p.player.x,-42,42);player.position.z=THREE.MathUtils.clamp(p.player.z,-42,42)}
+ hud();workshopRefresh();
+ }catch(e){console.warn("Не удалось загрузить сохранение",e)}}
 
-function buy(cost,fn){if(coins<cost){toast('Не хватает монет');return}coins-=cost;fn();hud();workshopRefresh();saveProgress();toast('Улучшение установлено')}
+function buy(cost,fn){if(coins<cost){toast('Не хватает монет');return false}coins-=cost;fn();hud();workshopRefresh();saveProgress();toast('Улучшение установлено');return true}
 $('workshop').onclick=()=>{$('shopPanel').style.display='flex';workshopRefresh()};
 $('closeShop').onclick=()=>$('shopPanel').style.display='none';
-$('buySpeed').onclick=()=>buy(30,()=>driveSpeed*=1.2);
-$('buyCapacity').onclick=()=>buy(25,()=>capacity+=15);
-$('buyDrone').onclick=()=>buy(70,spawnDrone);
-$('buyCart').onclick=()=>buy(55,()=>{capacity+=25;spawnCart()});
+$('buySpeed').onclick=()=>{if(speedLevel>=MAX_LEVEL)return toast('Скорость уже максимальная');const c=upgradeCost('speed');buy(c,()=>{speedLevel++;driveSpeed=5*Math.pow(1.15,speedLevel)})};
+$('buyCapacity').onclick=()=>{if(capacityLevel>=MAX_LEVEL)return toast('Контейнер уже максимальный');const c=upgradeCost('capacity');buy(c,()=>{capacityLevel++;capacity+=15})};
+$('buyDrone').onclick=()=>{if(drone&&droneLevel>=MAX_LEVEL)return toast('Дрон уже полностью улучшен');const c=upgradeCost('drone');buy(c,()=>{if(!drone){spawnDrone();droneLevel=0}else droneLevel++})};
+$('buyCart').onclick=()=>{if(cart&&cartLevel>=MAX_LEVEL)return toast('Тележка уже полностью улучшена');const c=upgradeCost('cart');buy(c,()=>{if(!cart){spawnCart();capacity+=25}else{cartLevel++;capacity+=15}})};
 function toast(s){$('toast').textContent=s;$('toast').classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('toast').classList.remove('show'),1700)}
 const collectBtn=$('collect'),sellBtn=$('sell');
 function updateCollectButton(){const canCollect=scrap<capacity&&trash.some(o=>o.position.distanceTo(player.position)<2.1);collectBtn.disabled=!canCollect;collectBtn.textContent=scrap>=capacity?"⛔ Бак полон":"♻️ Собрать";collectBtn.title=scrap>=capacity?"Бак заполнен — доставь мусор на базу":canCollect?'Рядом есть мусор — можно собрать':'Подъедь к мусору';const atBase=player.position.distanceTo(basePos)<5;sellBtn.disabled=!atBase||scrap===0;sellBtn.title=!atBase?'Подъедь к главной базе':scrap===0?'Сначала собери мусор':'Сдать '+scrap+' единиц мусора';$('hint').textContent=atBase?'Ты на главной базе. Сдай собранный мусор и получи монеты.':'Собирай мусор и возвращайся на главную базу (значок базы).';}function collect(){if(scrap>=capacity){toast('Бак полон! Вернись на базу и сдай мусор');return}let near=-1,d=2.1;trash.forEach((o,i)=>{let q=o.position.distanceTo(player.position);if(q<d){d=q;near=i}});if(near<0){toast('Подойди ближе к мусору');return}const target=trash[near],kind=target.userData.kind;scene.remove(target);trash.splice(near,1);scrap++;totalCollected++;hud();updateCollectButton();saveProgress();toast(kind===3?'Редкий металл найден!':'+1 единица мусора в контейнер робота');if(trash.length<9){for(let i=0;i<14;i++)addTrash((Math.random()-.5)*34,(Math.random()-.5)*34)}}
@@ -99,7 +142,7 @@ const joy=$('joy'),stick=$('stick');let joyOn=false;joy.addEventListener('pointe
 const clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);let dt=Math.min(clock.getDelta(),.04);if(started){let x=move.x+(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0),z=move.z+(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0);let l=Math.hypot(x,z)||1;x/=l;z/=l;const worldX=x*Math.cos(cameraYaw)+z*Math.sin(cameraYaw),worldZ=-x*Math.sin(cameraYaw)+z*Math.cos(cameraYaw);player.position.x=THREE.MathUtils.clamp(player.position.x+worldX*driveSpeed*dt,-42,42);player.position.z=THREE.MathUtils.clamp(player.position.z+worldZ*driveSpeed*dt,-42,42);for(const zone of zones){if(delivered<zone.need){const dx=player.position.x-zone.x,dz=player.position.z-zone.z,d=Math.hypot(dx,dz);if(d<zone.r){const a=Math.atan2(dz,dx);player.position.x=zone.x+Math.cos(a)*(zone.r+.15);player.position.z=zone.z+Math.sin(a)*(zone.r+.15)}}}if(Math.abs(worldX)+Math.abs(worldZ)>.05){player.rotation.y=Math.atan2(-worldX,-worldZ);const bob=Math.sin(performance.now()*.012);body.position.y=1.02+bob*.025;head.rotation.z=Math.sin(performance.now()*.004)*.035;armPivots.forEach((a,i)=>a.rotation.x=bob*(i?-.12:.12));tracks.forEach((t,i)=>t.rotation.x=bob*.035)}else{head.rotation.z*=.9;armPivots.forEach(a=>a.rotation.x*=.9)}cameraTarget.set(player.position.x,0,player.position.z);const horizontalDistance=Math.cos(cameraPitch)*cameraDistance;const target=new THREE.Vector3(player.position.x+Math.sin(cameraYaw)*horizontalDistance,Math.sin(cameraPitch)*cameraDistance,player.position.z+Math.cos(cameraYaw)*horizontalDistance);camera.position.lerp(target,1-Math.pow(.001,dt));camera.lookAt(cameraTarget)}if(drone&&started){
  let destination;
  if(droneMode==="search"){
-  if(droneCargo>=5)droneMode="return";
+  if(droneCargo>=5+droneLevel)droneMode="return";
   if(droneMode==="search"&&(!droneTarget||!trash.includes(droneTarget))){
    droneTarget=null;let best=Infinity;
    for(const item of trash){const d=drone.position.distanceTo(item.position);if(d<best){best=d;droneTarget=item}}
@@ -107,7 +150,7 @@ const clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);
   }
   if(droneMode==="search"&&droneTarget){
    destination=new THREE.Vector3(droneTarget.position.x,1.8,droneTarget.position.z);
-   if(drone.position.distanceTo(destination)<.85){dronePickupTimer+=dt;if(dronePickupTimer>=2.3){dronePickupTimer=0;
+   if(drone.position.distanceTo(destination)<.85){dronePickupTimer+=dt;if(dronePickupTimer>=Math.max(.9,2.3-droneLevel*.25)){dronePickupTimer=0;
     scene.remove(droneTarget);const index=trash.indexOf(droneTarget);if(index>=0)trash.splice(index,1);
     droneTarget=null;droneCargo++;
     if(trash.length<9){for(let i=0;i<10;i++)addTrash((Math.random()-.5)*34,(Math.random()-.5)*34)}
@@ -124,7 +167,7 @@ const clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);
  }
  if(destination){
   const direction=destination.clone().sub(drone.position);const distance=direction.length();
-  if(distance>.001){direction.normalize();drone.position.addScaledVector(direction,Math.min(distance,1.2*dt));drone.rotation.y=Math.atan2(-direction.x,-direction.z);}
+  if(distance>.001){direction.normalize();drone.position.addScaledVector(direction,Math.min(distance,(1.2+droneLevel*.25)*dt));drone.rotation.y=Math.atan2(-direction.x,-direction.z);}
  }
  drone.position.y=1.8+Math.sin(performance.now()*.004)*.16;drone.userData.cargoRing.rotation.z=performance.now()*.0015;drone.userData.scan.material.opacity=.11+Math.sin(performance.now()*.006)*.045;
 }if(cart){cart.position.set(player.position.x+Math.sin(player.rotation.y)*1.2,0,player.position.z+Math.cos(player.rotation.y)*1.2);cart.rotation.y=player.rotation.y}updateZone();updateCollectButton();saveClock+=dt;if(saveClock>3){saveClock=0;saveProgress()}renderer.render(scene,camera)}animate();
