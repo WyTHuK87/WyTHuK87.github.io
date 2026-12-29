@@ -75,7 +75,7 @@ const antenna=new THREE.Group();antenna.position.set(.27,1.98,.02);player.add(an
 const groundCircle=new THREE.Mesh(new THREE.CircleGeometry(.78,24),new THREE.MeshBasicMaterial({color:0x183a2b,transparent:true,opacity:.25}));groundCircle.rotation.x=-Math.PI/2;groundCircle.position.y=.03;player.add(groundCircle);
 player.position.set(0,0,4);
 const basePos=new THREE.Vector3(-7,0,4);
-const base=new THREE.Group();base.position.copy(basePos);scene.add(base);
+const base=new THREE.Group();base.position.copy(basePos);scene.add(base);addCollider(basePos.x,basePos.z-1.2,3.2,3.5);
 const baseFloor=new THREE.Mesh(new THREE.CylinderGeometry(4.5,4.8,.22,32),mat(0x59645b));baseFloor.position.y=.12;base.add(baseFloor);
 const depot=new THREE.Mesh(new THREE.BoxGeometry(5.2,3.2,3.8),mat(0x596b63));depot.position.set(0,1.72,-1.2);depot.castShadow=true;base.add(depot);
 const roof=new THREE.Mesh(new THREE.BoxGeometry(5.6,.35,4.2),mat(0x354a45));roof.position.set(0,3.48,-1.2);base.add(roof);
@@ -114,6 +114,9 @@ function buildZone(z){
  }
  // Themed landmarks make each region visually distinct.
  if(z.biome==="factory"){
+  solidProp(g,new THREE.CylinderGeometry(5,6,5,20),mat(0x526d69),z.x-22,2.5,z.z+19,6.5,5);
+  zoneProp(g,new THREE.SphereGeometry(3.2,20,14),new THREE.MeshStandardMaterial({color:0x7ab9b1,metalness:.2,roughness:.18,transparent:true,opacity:.78}),z.x-22,5.5,z.z+19);
+  for(let w=-1;w<=1;w++)zoneProp(g,new THREE.BoxGeometry(.8,1.7,.1),mat(0x9ee8d4,.25),z.x-22+w*2.2,2.8,z.z+12.8);
   for(let i=0;i<4;i++){const x=z.x+(i-1.5)*10,zz=z.z-13-(i%2)*8;
    solidProp(g,new THREE.BoxGeometry(8,7,7),mat(0x665b4c),x,3.5,zz,5.1,7);
    zoneProp(g,new THREE.BoxGeometry(8.5,.45,7.5),mat(0x423e37),x,7.1,zz);
@@ -121,6 +124,8 @@ function buildZone(z){
   }
   zoneProp(g,new THREE.CylinderGeometry(1.25,1.5,15,12),mat(0x754c3b),z.x+25,7.5,z.z+17);
  }else if(z.biome==="city"){
+  solidProp(g,new THREE.BoxGeometry(13,5,9),mat(0x465b5b),z.x-17,2.5,z.z+22,7.5,5);
+  for(let k=0;k<3;k++){const tx=z.x-21+k*4;zoneProp(g,new THREE.CylinderGeometry(.35,.35,3,12),mat(0x9db2a4),tx,5,z.z+22);zoneProp(g,new THREE.SphereGeometry(.28,12,10),new THREE.MeshStandardMaterial({color:0xa9f2d1,emissive:0x4bba92,emissiveIntensity:1.3}),tx,6.6,z.z+22)}
   for(let i=0;i<8;i++){const x=z.x+(Math.random()-.5)*r*1.25,zz=z.z+(Math.random()-.5)*r*.9,h=5+Math.random()*16,w=5+Math.random()*7;
    solidProp(g,new THREE.BoxGeometry(w,h,w*.8),mat([0x58646a,0x77766b,0x4c575c][i%3]),x,h/2,zz,w*.62,h,0,(Math.random()-.5)*.12,(Math.random()-.5)*.08);
    for(let y=2;y<h-1;y+=3)for(let wx=-1;wx<=1;wx++)zoneProp(g,new THREE.BoxGeometry(.65,1.1,.08),mat(0x25383a,.35),x+wx*w*.24,y,zz-w*.405);
@@ -197,7 +202,7 @@ function workshopRefresh(){
  updateWorkshopAvailability();
 }
 function spawnDrone(){if(drone)return;drone=new THREE.Group();drone.position.set(basePos.x,2.4,basePos.z);const core=new THREE.Mesh(new THREE.SphereGeometry(.25,12,10),mat(0x9eb7aa));const ring=new THREE.Mesh(new THREE.TorusGeometry(.36,.05,8,20),mat(0x5c7774));ring.rotation.x=Math.PI/2;drone.add(core,ring);const scan=new THREE.Mesh(new THREE.ConeGeometry(.48,2.3,18,1,true),new THREE.MeshBasicMaterial({color:0x9ee9cf,transparent:true,opacity:.16,side:THREE.DoubleSide,depthWrite:false}));scan.position.y=-1.25;scan.rotation.x=Math.PI;drone.add(scan);const cargoRing=new THREE.Mesh(new THREE.TorusGeometry(.48,.045,7,24),mat(0xe4c96e));cargoRing.rotation.x=Math.PI/2;cargoRing.position.y=-.12;drone.add(cargoRing);drone.userData.scan=scan;drone.userData.cargoRing=cargoRing;scene.add(drone)}
-function spawnCart(){if(cart)return;cart=new THREE.Group();const box=new THREE.Mesh(new THREE.BoxGeometry(1,.65,.8),mat(0x526d69));box.position.y=.6;cart.add(box);for(const x of [-.45,.45])for(const z of [-.35,.35]){const w=new THREE.Mesh(new THREE.CylinderGeometry(.17,.17,.1,12),mat(0x202a2d));w.rotation.z=Math.PI/2;w.position.set(x,.22,z);cart.add(w)}scene.add(cart)}
+function spawnCart(){if(cart)return;cart=new THREE.Group();const frame=new THREE.Mesh(new THREE.BoxGeometry(1.35,.14,1.05),mat(0x354b49));frame.position.y=.38;cart.add(frame);const box=new THREE.Mesh(new THREE.BoxGeometry(1.15,.78,.9),mat(0x71877a));box.position.y=.86;cart.add(box);const rim=new THREE.Mesh(new THREE.BoxGeometry(1.22,.1,.96),mat(0xa6c6a0));rim.position.y=1.28;cart.add(rim);for(const x of [-.45,.45])for(const z of [-.35,.35]){const w=new THREE.Mesh(new THREE.CylinderGeometry(.17,.17,.1,12),mat(0x202a2d));w.rotation.z=Math.PI/2;w.position.set(x,.22,z);cart.add(w)}scene.add(cart)}
 function saveProgress(){try{localStorage.setItem(SAVE_KEY,JSON.stringify({version:4,scrap,coins,delivered,totalCollected,driveSpeed,capacity,hasDrone:!!drone,hasCart:!!cart,droneCargo,speedLevel,capacityLevel,droneLevel,cartLevel,restorationLevel,research,player:{x:player.position.x,z:player.position.z}}))}catch(e){}}
 function loadProgress(){try{
  const p=JSON.parse(localStorage.getItem(SAVE_KEY)||localStorage.getItem("wythuk_planet_rescue_v2")||"null");
@@ -260,7 +265,7 @@ const clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);
  }
  if(destination){
   const direction=destination.clone().sub(drone.position);const distance=direction.length();
-  if(distance>.001){direction.normalize();drone.position.addScaledVector(direction,Math.min(distance,(1.2+droneLevel*.25)*dt));drone.rotation.y=Math.atan2(-direction.x,-direction.z);}
+  if(distance>.001){direction.normalize();const avoid=new THREE.Vector3();for(const c of colliders){if(c.height<2.1)continue;const dx=drone.position.x-c.x,dz=drone.position.z-c.z,dd=Math.hypot(dx,dz),limit=c.r+1;if(dd<limit&&dd>.001){const strength=(limit-dd)/limit;avoid.x+=dx/dd*strength*2.5;avoid.z+=dz/dd*strength*2.5}}if(avoid.lengthSq()>0){direction.add(avoid).normalize();drone.position.y=Math.max(2.8,drone.position.y)}const step=Math.min(distance,(1.2+droneLevel*.25)*dt),nx=drone.position.x+direction.x*step,nz=drone.position.z+direction.z*step;if(!colliders.some(c=>c.height>2.1&&Math.hypot(nx-c.x,nz-c.z)<c.r+.65)){drone.position.x=nx;drone.position.z=nz}else{drone.position.y=3.3;direction.set(-direction.z,0,direction.x)}drone.rotation.y=Math.atan2(-direction.x,-direction.z);}
  }
  drone.position.y=1.8+Math.sin(performance.now()*.004)*.16;drone.userData.cargoRing.rotation.z=performance.now()*.0015;drone.userData.scan.material.opacity=.11+Math.sin(performance.now()*.006)*.045;
 }if(cart){cart.position.set(player.position.x+Math.sin(player.rotation.y)*1.2,0,player.position.z+Math.cos(player.rotation.y)*1.2);cart.rotation.y=player.rotation.y}updateZone();updateCollectButton();saveClock+=dt;if(saveClock>3){saveClock=0;saveProgress()}renderer.render(scene,camera)}animate();
