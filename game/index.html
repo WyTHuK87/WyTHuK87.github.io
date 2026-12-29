@@ -4,7 +4,10 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#101b20"><title>Спаси последнюю планету — WyTHuK</title>
 <style>
-:root{color-scheme:dark;font-family:system-ui,-apple-system,Segoe UI,sans-serif}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101b20;color:#f5f8ee}canvas{display:block;touch-action:none}#hud{position:fixed;inset:0;pointer-events:none;padding:14px;display:flex;flex-direction:column;justify-content:space-between}.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.panel{background:#102329d9;border:1px solid #b6e4cb33;border-radius:16px;padding:10px 13px;backdrop-filter:blur(10px);box-shadow:0 8px 30px #0003} .tankInfo{font-size:11px;color:#d9e8b8;margin-top:6px}.tankBar{height:6px;background:#ffffff20;border-radius:8px;overflow:hidden;margin-top:4px;width:100%}.tankBar i{display:block;height:100%;width:0;background:#9bd47a;transition:width .2s}.tankBar.full i{background:#e58a68}.droneStatus{font-size:11px;color:#b9e8d0;margin-top:5px}.zoneStatus{font-size:11px;color:#d9e8b8;margin-top:4px}.brand{font-weight:900;letter-spacing:.08em;font-size:12px;color:#a9e7c4}.stats{display:flex;gap:8px;flex-wrap:wrap}.stat{font-size:13px;font-weight:750}.stat b{color:#b8f28b}.mission{max-width:320px}.mission strong{display:block;font-size:14px}.mission small{color:#bdd0c6}.bar{height:7px;background:#ffffff20;border-radius:9px;margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#9ddc76,#d9f59a);border-radius:9px;transition:width .25s}.bottom{display:flex;align-items:end;justify-content:space-between;gap:10px}.hint{max-width:250px;font-size:12px;color:#d4e4d7}.actions{display:flex;gap:8px;pointer-events:auto}.btn{border:1px solid #d5f3d344;background:#18383aee;color:#f7fff5;border-radius:14px;padding:12px 14px;font-weight:800;font-size:13px;box-shadow:0 5px 16px #0004}.btn:active{transform:scale(.96)}.btn:disabled{opacity:.38;filter:grayscale(.8);cursor:not-allowed;box-shadow:none}.btn.primary{background:#9acb69;color:#17251a;border:0}#workshop.affordable{border-color:#b9ef79;box-shadow:0 0 0 2px #b9ef7955,0 0 18px #b9ef7980;animation:shopPulse 1.5s infinite}#workshop.affordable:after{content:"●";color:#d8ff8a;margin-left:7px}@keyframes shopPulse{50%{box-shadow:0 0 0 3px #b9ef7933,0 0 24px #b9ef79aa}}.joystick{position:fixed;left:22px;bottom:22px;width:112px;height:112px;border-radius:50%;background:#c9e8d022;border:2px solid #d9f4d044;pointer-events:auto;touch-action:none;display:none}.stick{position:absolute;width:44px;height:44px;left:32px;top:32px;border-radius:50%;background:#c6ec9b;border:2px solid #fff8;box-shadow:0 3px 12px #0005}.toast{position:fixed;left:50%;top:26%;transform:translate(-50%,-10px);background:#102a2aee;border:1px solid #b8efb477;border-radius:14px;padding:12px 18px;font-weight:800;opacity:0;transition:.25s;pointer-events:none;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}#start{position:fixed;inset:0;display:grid;place-items:center;background:linear-gradient(#0b1c20aa,#0b1c20dd);padding:22px;z-index:5}#start .card{max-width:430px;text-align:center;padding:26px;border-radius:24px;background:#12292bed;border:1px solid #c8edcf33;box-shadow:0 20px 70px #0008}#start h1{font-size:clamp(28px,7vw,42px);line-height:1.04;margin:10px 0}#start p{color:#c3d6c9;line-height:1.5}.eyebrow{color:#aee58d;font-size:12px;font-weight:900;letter-spacing:.15em}.startbtn{pointer-events:auto;border:0;border-radius:14px;padding:15px 24px;background:#b9e887;color:#17251a;font-size:16px;font-weight:900;width:100%}@media(pointer:coarse){.joystick{display:block}.hint{max-width:170px}}@media(max-width:560px){#hud{padding:10px}.top{align-items:flex-start}.mission{max-width:185px}.stat{font-size:11px}.panel{padding:9px 10px}.btn{padding:11px 12px}.bottom{align-items:end}.hint{font-size:11px}}
+:root{color-scheme:dark;font-family:system-ui,-apple-system,Segoe UI,sans-serif}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101b20;color:#f5f8ee}canvas{display:block;touch-action:none}#hud{position:fixed;inset:0;pointer-events:none;padding:14px;display:flex;flex-direction:column;justify-content:space-between}.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.panel{background:#102329d9;border:1px solid #b6e4cb33;border-radius:16px;padding:10px 13px;backdrop-filter:blur(10px);box-shadow:0 8px 30px #0003} .tankInfo{font-size:11px;color:#d9e8b8;margin-top:6px}.tankBar{height:6px;background:#ffffff20;border-radius:8px;overflow:hidden;margin-top:4px;width:100%}.tankBar i{display:block;height:100%;width:0;background:#9bd47a;transition:width .2s}.tankBar.full i{background:#e58a68}.droneStatus{font-size:11px;color:#b9e8d0;margin-top:5px}.zoneStatus{font-size:11px;color:#d9e8b8;margin-top:4px}.brand{font-weight:900;letter-spacing:.08em;font-size:12px;color:#a9e7c4}.stats{display:flex;gap:8px;flex-wrap:wrap}.stat{font-size:13px;font-weight:750}.stat b{color:#b8f28b}.mission{max-width:320px}.mission strong{display:block;font-size:14px}.mission small{color:#bdd0c6}.bar{height:7px;background:#ffffff20;border-radius:9px;margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#9ddc76,#d9f59a);border-radius:9px;transition:width .25s}.bottom{display:flex;align-items:end;justify-content:space-between;gap:10px}.hint{max-width:250px;font-size:12px;color:#d4e4d7}.actions{display:flex;gap:8px;pointer-events:auto}.btn{border:1px solid #d5f3d344;background:#18383aee;color:#f7fff5;border-radius:14px;padding:12px 14px;font-weight:800;font-size:13px;box-shadow:0 5px 16px #0004}.btn:active{transform:scale(.96)}.btn:disabled{opacity:.38;filter:grayscale(.8);cursor:not-allowed;box-shadow:none}.btn.primary{background:#9acb69;color:#17251a;border:0}#workshop.affordable{border-color:#b9ef79;box-shadow:0 0 0 2px #b9ef7955,0 0 18px #b9ef7980;animation:shopPulse 1.5s infinite}#workshop.affordable:after{content:"●";color:#d8ff8a;margin-left:7px}@keyframes shopPulse{50%{box-shadow:0 0 0 3px #b9ef7933,0 0 24px #b9ef79aa}}#shopPanel{background:radial-gradient(ellipse at 50% 0%,#31524b99,#071317f2 70%);backdrop-filter:blur(12px);overflow-y:auto;align-items:flex-start!important;padding:clamp(10px,3vh,28px)!important}
+.shop-shell{width:min(760px,100%);max-height:100%;overflow:auto;background:linear-gradient(145deg,#203b38,#122725);border:1px solid #b8e7c566;border-radius:24px;padding:clamp(16px,3vw,26px);box-shadow:0 24px 80px #0009}
+.shop-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}.shop-head h2{margin:0;font-size:clamp(22px,4vw,30px)}.shop-balance{display:flex;gap:12px;flex-wrap:wrap;background:#0b1c1c88;border:1px solid #ffffff16;padding:10px 13px;border-radius:14px;color:#d9ebd8;font-size:13px;font-weight:800}.shop-balance b{color:#c4f18e}.shop-intro{margin:8px 0 18px;color:#b8cec1;font-size:13px}.shop-section{margin:16px 0}.shop-section h3{margin:0 0 9px;color:#c5e7bb;font-size:13px;text-transform:uppercase;letter-spacing:.09em}.shop-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.upgrade-card{min-width:0;display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;background:linear-gradient(145deg,#294641,#1a302e);border:1px solid #c5e7c322;border-radius:16px;padding:12px}.upgrade-copy{min-width:0}.upgrade-name{font-weight:850;font-size:14px}.upgrade-desc{font-size:11px;color:#b2c9bc;line-height:1.35;margin-top:3px}.upgrade-level{font-size:11px;color:#c6e8a4;margin-top:5px}.upgrade-card button{min-width:86px;border:0;border-radius:11px;padding:10px 9px;background:#a9d77c;color:#17251a;font-weight:900;font-size:12px}.upgrade-card button:disabled{background:#50665c;color:#c0cec3;opacity:.7}.shop-footer{display:flex;justify-content:flex-end;margin-top:16px}.shop-close{border:1px solid #c3e6c344;border-radius:12px;padding:11px 20px;background:#314e48;color:#f5fff0;font-weight:850}
+@media(max-width:520px){.shop-grid{grid-template-columns:1fr}.shop-shell{border-radius:18px}.upgrade-card{padding:10px}.shop-head{align-items:flex-start}}.joystick{position:fixed;left:22px;bottom:22px;width:112px;height:112px;border-radius:50%;background:#c9e8d022;border:2px solid #d9f4d044;pointer-events:auto;touch-action:none;display:none}.stick{position:absolute;width:44px;height:44px;left:32px;top:32px;border-radius:50%;background:#c6ec9b;border:2px solid #fff8;box-shadow:0 3px 12px #0005}.toast{position:fixed;left:50%;top:26%;transform:translate(-50%,-10px);background:#102a2aee;border:1px solid #b8efb477;border-radius:14px;padding:12px 18px;font-weight:800;opacity:0;transition:.25s;pointer-events:none;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}#start{position:fixed;inset:0;display:grid;place-items:center;background:linear-gradient(#0b1c20aa,#0b1c20dd);padding:22px;z-index:5}#start .card{max-width:430px;text-align:center;padding:26px;border-radius:24px;background:#12292bed;border:1px solid #c8edcf33;box-shadow:0 20px 70px #0008}#start h1{font-size:clamp(28px,7vw,42px);line-height:1.04;margin:10px 0}#start p{color:#c3d6c9;line-height:1.5}.eyebrow{color:#aee58d;font-size:12px;font-weight:900;letter-spacing:.15em}.startbtn{pointer-events:auto;border:0;border-radius:14px;padding:15px 24px;background:#b9e887;color:#17251a;font-size:16px;font-weight:900;width:100%}@media(pointer:coarse){.joystick{display:block}.hint{max-width:170px}}@media(max-width:560px){#hud{padding:10px}.top{align-items:flex-start}.mission{max-width:185px}.stat{font-size:11px}.panel{padding:9px 10px}.btn{padding:11px 12px}.bottom{align-items:end}.hint{font-size:11px}}
 </style>
 </head>
 <body>
@@ -15,7 +18,24 @@
  </div>
  <div class="bottom"><div class="panel hint" id="hint">Собирай мусор, отвози его на главную базу и сдавай за монеты.</div><div class="actions"><button class="btn" id="sell">🪙 Сдать мусор</button><button class="btn primary" id="collect">♻️ Собрать</button></div></div>
 </div>
-<button class="btn" id="workshop" style="position:fixed;top:108px;right:14px;z-index:8;pointer-events:auto;display:none">🔧 Мастерская</button><div id="shopPanel" style="display:none;position:fixed;inset:0;z-index:30;background:#071317e8;align-items:center;justify-content:center;padding:18px;pointer-events:auto"><div style="background:#172b2b;border:1px solid #a9e7c4;border-radius:18px;padding:18px;width:min(420px,100%);color:white"><h2>🔧 Мастерская</h2><p id="shopStatus">Монеты: 0</p><p>⚡ Скорость робота <small id="speedLevel">0/5</small> <button id="buySpeed">30 🪙</button></p><p>📦 Контейнер робота <small id="capacityLevel">0/5</small> <button id="buyCapacity">25 🪙</button></p><p>🛸 Дрон <small id="droneLevel">Не куплен</small> <button id="buyDrone">70 🪙</button></p><p>🛒 Грузовая тележка <small id="cartLevel">Не куплена</small> <button id="buyCart">55 🪙</button></p><p>📡 Сканер мусора <small id="scannerLevel">0/5</small> <button id="buyScanner">45 🪙</button></p><p>🔋 Аккумулятор дрона <small id="batteryLevel">0/5</small> <button id="buyBattery">50 🪙</button></p><button id="closeShop">Закрыть</button></div></div><div class="joystick" id="joy"><div class="stick" id="stick"></div></div><div class="toast" id="toast"></div>
+<button class="btn" id="workshop" style="position:fixed;top:108px;right:14px;z-index:8;pointer-events:auto;display:none">🔧 Мастерская</button>
+<div id="shopPanel" style="display:none;position:fixed;inset:0;z-index:30;justify-content:center;padding:18px;pointer-events:auto">
+ <div class="shop-shell">
+  <div class="shop-head"><h2>🔧 Мастерская</h2><div class="shop-balance">🪙 <b id="shopCoins">0</b> монет</div></div>
+  <div class="shop-intro">Улучшай технику по отдельности. Каждый модуль показывает текущий уровень и цену следующего шага.</div>
+  <div class="shop-section"><h3>🤖 Робот</h3><div class="shop-grid">
+   <div class="upgrade-card"><div class="upgrade-copy"><div class="upgrade-name">⚡ Скорость</div><div class="upgrade-desc">Быстрее перемещается по планете</div><div class="upgrade-level" id="speedLevel">0/5</div></div><button id="buySpeed">30 🪙</button></div>
+   <div class="upgrade-card"><div class="upgrade-copy"><div class="upgrade-name">📦 Контейнер</div><div class="upgrade-desc">Увеличивает запас переносимого мусора</div><div class="upgrade-level" id="capacityLevel">0/5</div></div><button id="buyCapacity">25 🪙</button></div>
+   <div class="upgrade-card"><div class="upgrade-copy"><div class="upgrade-name">🛒 Грузовая тележка</div><div class="upgrade-desc">Дополнительная вместимость для сбора</div><div class="upgrade-level" id="cartLevel">Не куплена</div></div><button id="buyCart">55 🪙</button></div>
+  </div></div>
+  <div class="shop-section"><h3>🛸 Дрон</h3><div class="shop-grid">
+   <div class="upgrade-card"><div class="upgrade-copy"><div class="upgrade-name">🛸 Дрон-сборщик</div><div class="upgrade-desc">Сам ищет мусор и доставляет его на базу</div><div class="upgrade-level" id="droneLevel">Не куплен</div></div><button id="buyDrone">70 🪙</button></div>
+   <div class="upgrade-card"><div class="upgrade-copy"><div class="upgrade-name">🔋 Аккумулятор</div><div class="upgrade-desc">Повышает скорость полёта дрона</div><div class="upgrade-level" id="batteryLevel">0/5</div></div><button id="buyBattery">50 🪙</button></div>
+   <div class="upgrade-card"><div class="upgrade-copy"><div class="upgrade-name">📡 Сканер</div><div class="upgrade-desc">Увеличивает радиус поиска мусора</div><div class="upgrade-level" id="scannerLevel">0/5</div></div><button id="buyScanner">45 🪙</button></div>
+  </div></div>
+  <div class="shop-footer"><button class="shop-close" id="closeShop">Закрыть мастерскую</button></div>
+ </div>
+</div><div class="joystick" id="joy"><div class="stick" id="stick"></div></div><div class="toast" id="toast"></div>
 <div id="start"><div class="card"><div class="eyebrow">МИССИЯ ПО СПАСЕНИЮ ПЛАНЕТЫ</div><h1>Спаси последнюю планету</h1><p>Долина завалена отходами. Собирай мусор, возвращайся на главную базу и обменивай его на монеты.</p><p>⌨️ WASD / стрелки · 📱 сенсорный джойстик</p><button class="startbtn" id="begin">НАЧАТЬ ВОССТАНОВЛЕНИЕ</button></div></div>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
@@ -34,7 +54,7 @@ for(let i=0;i<18000;i++){const v=65+Math.random()*90;dirtCtx.fillStyle='rgba('+v
 for(let i=0;i<85;i++){let x=Math.random()*512,y=Math.random()*512;dirtCtx.strokeStyle='rgba(45,43,33,.12)';dirtCtx.lineWidth=.5+Math.random()*.8;dirtCtx.beginPath();dirtCtx.moveTo(x,y);for(let j=0;j<3;j++){x+=(Math.random()-.5)*22;y+=(Math.random()-.5)*22;dirtCtx.lineTo(x,y)}dirtCtx.stroke()}
 const dirtTexture=new THREE.CanvasTexture(dirtCanvas);dirtTexture.wrapS=dirtTexture.wrapT=THREE.RepeatWrapping;dirtTexture.repeat.set(140,46);dirtTexture.colorSpace=THREE.SRGBColorSpace;dirtTexture.anisotropy=renderer.capabilities.getMaxAnisotropy();
 groundMat.map=dirtTexture;groundMat.color.set(0xffffff);groundMat.roughness=1;groundMat.needsUpdate=true;
-const ground=new THREE.Mesh(new THREE.PlaneGeometry(1100,180,1,1),groundMat);ground.position.x=260;ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(1100,1100,1,1),groundMat);ground.position.set(0,-.01,0);ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
 const terrain=new THREE.Group();scene.add(terrain);
 const colliders=[];
 function addCollider(x,z,r,height=4){colliders.push({x,z,r,height});}
@@ -48,7 +68,7 @@ for(let i=0;i<30;i++){const rock=new THREE.Mesh(new THREE.DodecahedronGeometry(.
 // Дальние слоистые холмы формируют горизонт, а не пустую плоскую площадку.
 for(let i=0;i<18;i++){const hill=new THREE.Mesh(new THREE.DodecahedronGeometry(4+Math.random()*5,1),patchMats[i%4]);hill.position.set((Math.random()-.5)*100,-1,-34-Math.random()*28);hill.scale.set(1,.45+Math.random()*.45,.55);terrain.add(hill)}
 // Сухие кусты и обломки по краям долины.
-for(let i=0;i<36;i++){const x=(Math.random()-.5)*68,z=(Math.random()-.5)*68;if(Math.hypot(x,z)<7)continue;const bush=new THREE.Group();for(let j=0;j<3;j++){const twig=new THREE.Mesh(new THREE.CylinderGeometry(.025,.055,.65,5),mat(0x62563e));twig.position.set((Math.random()-.5)*.35,.32,(Math.random()-.5)*.35);twig.rotation.z=(Math.random()-.5)*1.1;bush.add(twig)}bush.position.set(x,0,z);terrain.add(bush)}
+for(let i=0;i<36;i++){const x=(Math.random()-.5)*68,z=(Math.random()-.5)*68;if(Math.hypot(x,z)<7)continue;const bush=new THREE.Group();for(let j=0;j<3;j++){const twig=new THREE.Mesh(new THREE.CylinderGeometry(.025,.055,.65,5),mat(0x62563e));twig.position.set((Math.random()-.5)*.35,.32,(Math.random()-.5)*.35);twig.rotation.z=(Math.random()-.5)*1.1;bush.add(twig)}bush.position.set(x,0,z);terrain.add(bush);addCollider(x,z,.58,.9)}
 const player=new THREE.Group();scene.add(player);
 // Оригинальный маленький робот-утилизатор: жёлтый корпус, гусеницы и выразительные оптические сенсоры.
 const robotYellow=mat(0xd69b36),robotLight=mat(0xf0c45b),robotDark=mat(0x39464a),rubber=mat(0x242e31),glass=new THREE.MeshStandardMaterial({color:0x8ed6d0,metalness:.35,roughness:.18,emissive:0x183d3b});
@@ -85,11 +105,12 @@ for(let i=0;i<3;i++){const bin=new THREE.Mesh(new THREE.BoxGeometry(.85,1.15,.85
 const beacon=new THREE.PointLight(0xa9f28a,2.5,12);beacon.position.set(0,4,1);base.add(beacon);
 
 // Каждая новая территория находится за пределами предыдущей и открывает новый участок мира.
+const zoneOrbit=320;
 const zones=[
- {name:"Старая фабрика",x:105,z:0,r:36,need:10,color:0x9a7957,biome:"factory",count:46,spawned:false},
- {name:"Городские руины",x:245,z:0,r:46,need:40,color:0x72818a,biome:"city",count:64,spawned:false},
- {name:"Большая свалка",x:425,z:0,r:58,need:90,color:0x8c7950,biome:"dump",count:88,spawned:false},
- {name:"Метеоритное поле",x:665,z:0,r:66,need:160,color:0x596c78,biome:"meteor",count:100,spawned:false}
+ {name:"Старая фабрика",x:basePos.x+zoneOrbit,z:basePos.z,r:36,need:10,color:0x9a7957,biome:"factory",count:46,spawned:false},
+ {name:"Городские руины",x:basePos.x,z:basePos.z+zoneOrbit,r:46,need:40,color:0x72818a,biome:"city",count:64,spawned:false},
+ {name:"Большая свалка",x:basePos.x-zoneOrbit,z:basePos.z,r:58,need:90,color:0x8c7950,biome:"dump",count:88,spawned:false},
+ {name:"Метеоритное поле",x:basePos.x,z:basePos.z-zoneOrbit,r:66,need:160,color:0x596c78,biome:"meteor",count:100,spawned:false}
 ];
 let worldLimitX=42,worldLimitZ=42;
 const zoneMats={factory:mat(0x74634e),city:mat(0x657078),dump:mat(0x80704e),meteor:mat(0x59636b)};
@@ -106,13 +127,13 @@ function buildZone(z){
  for(let i=0;i<Math.floor(r*1.15);i++){
   const a=Math.random()*Math.PI*2,d=r*(.25+Math.random()*.72),x=z.x+Math.cos(a)*d,zz=z.z+Math.sin(a)*d*.72;
   const rock=zoneProp(g,new THREE.DodecahedronGeometry(.6+Math.random()*2.2,1),i%3?deadMat:patchMats[i%patchMats.length],x,.25+Math.random()*.3,zz);
-  rock.scale.set(.8+Math.random()*1.3,.35+Math.random()*.55,.7+Math.random()*.8);rock.rotation.y=Math.random()*Math.PI;
+  rock.scale.set(.8+Math.random()*1.3,.35+Math.random()*.55,.7+Math.random()*.8);rock.rotation.y=Math.random()*Math.PI;addCollider(x,zz,1.7,1.2);
  }
  for(let i=0;i<Math.floor(r*.8);i++){
   const a=Math.random()*Math.PI*2,d=Math.random()*r*.92,x=z.x+Math.cos(a)*d,zz=z.z+Math.sin(a)*d*.68;
   const shrub=new THREE.Group();
   for(let j=0;j<4;j++){const twig=new THREE.Mesh(new THREE.CylinderGeometry(.025,.07,.45+Math.random()*.55,5),mat(0x66543d));twig.position.set((Math.random()-.5)*.45,.25,(Math.random()-.5)*.45);twig.rotation.z=(Math.random()-.5)*1.1;shrub.add(twig)}
-  shrub.position.set(x,0,zz);g.add(shrub);
+  shrub.position.set(x,0,zz);g.add(shrub);addCollider(x,zz,.58,1.1);
  }
  // Themed landmarks make each region visually distinct.
  if(z.biome==="factory"){
@@ -124,7 +145,7 @@ function buildZone(z){
    zoneProp(g,new THREE.BoxGeometry(8.5,.45,7.5),mat(0x423e37),x,7.1,zz);
    for(let w=-1;w<=1;w++)zoneProp(g,new THREE.BoxGeometry(1.1,2.2,.12),mat(0x263b3b,.3),x+w*2.2,3.8,zz-3.57);
   }
-  zoneProp(g,new THREE.CylinderGeometry(1.25,1.5,15,12),mat(0x754c3b),z.x+25,7.5,z.z+17);
+  solidProp(g,new THREE.CylinderGeometry(1.25,1.5,15,12),mat(0x754c3b),z.x+25,7.5,z.z+17,1.8,15);
  }else if(z.biome==="city"){
   solidProp(g,new THREE.BoxGeometry(13,5,9),mat(0x465b5b),z.x-17,2.5,z.z+22,7.5,5);
   for(let k=0;k<3;k++){const tx=z.x-21+k*4;zoneProp(g,new THREE.CylinderGeometry(.35,.35,3,12),mat(0x9db2a4),tx,5,z.z+22);zoneProp(g,new THREE.SphereGeometry(.28,12,10),new THREE.MeshStandardMaterial({color:0xa9f2d1,emissive:0x4bba92,emissiveIntensity:1.3}),tx,6.6,z.z+22)}
@@ -133,8 +154,8 @@ function buildZone(z){
    for(let y=2;y<h-1;y+=3)for(let wx=-1;wx<=1;wx++)zoneProp(g,new THREE.BoxGeometry(.65,1.1,.08),mat(0x25383a,.35),x+wx*w*.24,y,zz-w*.405);
   }
  }else{
-  if(z.biome==="meteor"){for(let i=0;i<22;i++){const x=z.x+(Math.random()-.5)*r*1.5,zz=z.z+(Math.random()-.5)*r*1.4;const meteor=solidProp(g,new THREE.DodecahedronGeometry(1.2+Math.random()*3,1),new THREE.MeshStandardMaterial({color:0x56616b,metalness:.65,roughness:.35,emissive:0x14252e}),x,.9,zz,2.4,2.2,0,Math.random()*3,0);meteor.scale.set(1.4,.7,1.1)}}else for(let i=0;i<12;i++){const x=z.x+(Math.random()-.5)*r*1.45,zz=z.z+(Math.random()-.5)*r,heap=zoneProp(g,new THREE.DodecahedronGeometry(3+Math.random()*5,1),trashMats[i%trashMats.length],x,1.5,zz);heap.scale.set(1.5,.55,1.1)}
-  for(let i=0;i<5;i++){const x=z.x+(Math.random()-.5)*r,zz=z.z+(Math.random()-.5)*r*.7;zoneProp(g,new THREE.CylinderGeometry(.7,1.1,3+Math.random()*3,9),mat(0x9b6946),x,2,zz,Math.random()*.4,0,Math.random()*.4)}
+  if(z.biome==="meteor"){for(let i=0;i<22;i++){const x=z.x+(Math.random()-.5)*r*1.5,zz=z.z+(Math.random()-.5)*r*1.4;const meteor=solidProp(g,new THREE.DodecahedronGeometry(1.2+Math.random()*3,1),new THREE.MeshStandardMaterial({color:0x56616b,metalness:.65,roughness:.35,emissive:0x14252e}),x,.9,zz,2.4,2.2,0,Math.random()*3,0);meteor.scale.set(1.4,.7,1.1)}}else for(let i=0;i<12;i++){const x=z.x+(Math.random()-.5)*r*1.45,zz=z.z+(Math.random()-.5)*r,heap=zoneProp(g,new THREE.DodecahedronGeometry(3+Math.random()*5,1),trashMats[i%trashMats.length],x,1.5,zz);heap.scale.set(1.5,.55,1.1);addCollider(x,zz,5.2,2.4)}
+  for(let i=0;i<5;i++){const x=z.x+(Math.random()-.5)*r,zz=z.z+(Math.random()-.5)*r*.7;solidProp(g,new THREE.CylinderGeometry(.7,1.1,3+Math.random()*3,9),mat(0x9b6946),x,2,zz,1.45,3.8,Math.random()*.4,0,Math.random()*.4)}
  }
  const beacon=new THREE.Group();beacon.position.set(z.x,0,z.z);g.add(beacon);
  zoneProp(beacon,new THREE.CylinderGeometry(.22,.42,7,12),mat(z.color),0,3.5,0);
@@ -144,13 +165,16 @@ function buildZone(z){
 }
 function updateZone(){
  for(const z of zones)if(delivered>=z.need&&!z.spawned){
-  z.spawned=true;worldLimitX=Math.max(worldLimitX,z.x+z.r+14);worldLimitZ=Math.max(worldLimitZ,z.r+8);
+  z.spawned=true;worldLimitX=Math.max(worldLimitX,Math.abs(z.x)+z.r+18);worldLimitZ=Math.max(worldLimitZ,Math.abs(z.z)+z.r+18);
   buildZone(z);
   for(let i=0;i<z.count;i++){const a=Math.random()*Math.PI*2,d=Math.sqrt(Math.random())*z.r*.88;addTrash(z.x+Math.cos(a)*d,z.z+Math.sin(a)*d*.68)}
   toast("Открыта новая большая территория: "+z.name+"!");
  }
 }
 const trash=[];function addTrash(x,z){
+ let px=x,pz=z,clear=false;
+ for(let attempt=0;attempt<24;attempt++){if(!blockedAt(px,pz,1.05)){clear=true;break}const a=attempt*2.399,d=1.5+Math.ceil(attempt/6)*1.6;px=x+Math.cos(a)*d;pz=z+Math.sin(a)*d}
+ if(!clear)return;
  const g=new THREE.Group(),type=Math.random()<.22?3:Math.floor(Math.random()*3);
  let mesh;
  if(type===0){
@@ -167,7 +191,7 @@ const trash=[];function addTrash(x,z){
   mesh=new THREE.Mesh(new THREE.IcosahedronGeometry(.34,1),new THREE.MeshStandardMaterial({color:0x91a9b0,metalness:.78,roughness:.25,emissive:0x25383d}));
  }
  mesh.position.y=.23;mesh.rotation.set(Math.random()*.5,Math.random()*Math.PI,Math.random()*.5);mesh.castShadow=true;mesh.receiveShadow=true;g.add(mesh);
- g.position.set(x,0,z);g.userData.kind=type;scene.add(g);trash.push(g);
+ g.position.set(px,0,pz);g.userData.kind=type;scene.add(g);trash.push(g);
 }
 for(let i=0;i<34;i++){let x,z;do{x=(Math.random()-.5)*32;z=(Math.random()-.5)*32}while(Math.hypot(x,z)<4);addTrash(x,z)}
 let scrap=0,coins=0,totalCollected=0,delivered=0,restorationLevel=0,research=0,natureIncomeClock=0;let move={x:0,z:0},keys={};let started=false;let driveSpeed=5,capacity=12,drone=null,cart=null,droneCargo=0,droneTarget=null,droneMode="search";let saveClock=0,dronePickupTimer=0;let speedLevel=0,capacityLevel=0,droneLevel=0,cartLevel=0,scannerLevel=0,batteryLevel=0;const MAX_LEVEL=5;const SAVE_KEY="wythuk_planet_rescue_v3";
@@ -196,7 +220,7 @@ function setUpgradeButton(id,kind,level,owned){
  btn.disabled=capped||coins<upgradeCost(kind);
 }
 function workshopRefresh(){
- $('shopStatus').textContent='Монеты: '+coins+' · Груз: '+scrap+'/'+capacity;
+ $('shopCoins').textContent=coins;
  $('speedLevel').textContent=speedLevel+'/'+MAX_LEVEL;
  $('capacityLevel').textContent=capacityLevel+'/'+MAX_LEVEL;
  $('droneLevel').textContent=drone?droneLevel+'/'+MAX_LEVEL:'Не куплен';
@@ -218,7 +242,7 @@ function loadProgress(){try{
  const p=JSON.parse(localStorage.getItem(SAVE_KEY)||localStorage.getItem("wythuk_planet_rescue_v2")||"null");
  if(!p||![2,3,4,5].includes(p.version))return;
  scrap=Math.max(0,Math.min(Number(p.scrap)||0,500));coins=Math.max(0,Number(p.coins)||0);delivered=Math.max(0,Number(p.delivered)||0);
- for(const z of zones)z.spawned=false;worldLimitX=42;worldLimitZ=42;for(const z of zones)if(delivered>=z.need){worldLimitX=Math.max(worldLimitX,z.x+z.r+14);worldLimitZ=Math.max(worldLimitZ,z.r+8)}
+ for(const z of zones)z.spawned=false;worldLimitX=42;worldLimitZ=42;for(const z of zones)if(delivered>=z.need){worldLimitX=Math.max(worldLimitX,Math.abs(z.x)+z.r+18);worldLimitZ=Math.max(worldLimitZ,Math.abs(z.z)+z.r+18)}
  totalCollected=Math.max(0,Number(p.totalCollected)||0);const savedRestoration=Math.max(0,Number(p.restorationLevel)||Math.floor(delivered/5));restorationLevel=0;research=Math.max(0,Number(p.research)||0);
  speedLevel=p.speedLevel!=null?Math.max(0,Math.min(MAX_LEVEL,Number(p.speedLevel)||0)):Math.max(0,Math.min(MAX_LEVEL,Math.round(((Number(p.driveSpeed)||5)/5-1)/.15)));
  capacityLevel=p.capacityLevel!=null?Math.max(0,Math.min(MAX_LEVEL,Number(p.capacityLevel)||0)):Math.max(0,Math.min(MAX_LEVEL,Math.round(((Number(p.capacity)||12)-12-(p.hasCart?25:0))/15)));
@@ -229,7 +253,7 @@ function loadProgress(){try{
  driveSpeed=5*Math.pow(1.15,speedLevel);capacity=12+capacityLevel*15+(p.hasCart?25+cartLevel*15:0);
  droneCargo=Math.max(0,Math.min(Number(p.droneCargo)||0,5+droneLevel));
  if(p.hasDrone)spawnDrone();if(p.hasCart)spawnCart();
- if(p.player&&Number.isFinite(p.player.x)&&Number.isFinite(p.player.z)){player.position.x=THREE.MathUtils.clamp(p.player.x,-42,worldLimitX);player.position.z=THREE.MathUtils.clamp(p.player.z,-worldLimitZ,worldLimitZ)}
+ if(p.player&&Number.isFinite(p.player.x)&&Number.isFinite(p.player.z)){player.position.x=THREE.MathUtils.clamp(p.player.x,-worldLimitX,worldLimitX);player.position.z=THREE.MathUtils.clamp(p.player.z,-worldLimitZ,worldLimitZ)}
  restoreNature(savedRestoration);hud();workshopRefresh();
  }catch(e){console.warn("Не удалось загрузить сохранение",e)}}
 
@@ -251,7 +275,7 @@ function sell(){if(player.position.distanceTo(basePos)>=5){toast('Подъедь
 $('collect').onclick=collect;$('sell').onclick=sell;
 addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if(e.key===' '){e.preventDefault();collect()}});addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
 const joy=$('joy'),stick=$('stick');let joyOn=false;joy.addEventListener('pointerdown',e=>{joyOn=true;joy.setPointerCapture(e.pointerId);joyMove(e)});joy.addEventListener('pointermove',e=>{if(joyOn)joyMove(e)});function joyMove(e){let r=joy.getBoundingClientRect(),x=e.clientX-(r.left+r.width/2),y=e.clientY-(r.top+r.height/2),len=Math.hypot(x,y),m=34;if(len>m){x=x/len*m;y=y/len*m}stick.style.transform='translate('+x+'px,'+y+'px)';move.x=x/m;move.z=y/m}function joyEnd(){joyOn=false;move.x=move.z=0;stick.style.transform=''}joy.addEventListener('pointerup',joyEnd);joy.addEventListener('pointercancel',joyEnd);
-const clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);let dt=Math.min(clock.getDelta(),.04);if(started){let x=move.x+(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0),z=move.z+(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0);let l=Math.hypot(x,z)||1;x/=l;z/=l;const worldX=x*Math.cos(cameraYaw)+z*Math.sin(cameraYaw),worldZ=-x*Math.sin(cameraYaw)+z*Math.cos(cameraYaw);const nextX=THREE.MathUtils.clamp(player.position.x+worldX*driveSpeed*dt,-42,worldLimitX),nextZ=THREE.MathUtils.clamp(player.position.z+worldZ*driveSpeed*dt,-worldLimitZ,worldLimitZ);if(!blockedAt(nextX,player.position.z))player.position.x=nextX;if(!blockedAt(player.position.x,nextZ))player.position.z=nextZ;for(const zone of zones){if(delivered<zone.need){const dx=player.position.x-zone.x,dz=player.position.z-zone.z,d=Math.hypot(dx,dz);if(d<zone.r){const a=Math.atan2(dz,dx);player.position.x=zone.x+Math.cos(a)*(zone.r+.15);player.position.z=zone.z+Math.sin(a)*(zone.r+.15)}}}if(Math.abs(worldX)+Math.abs(worldZ)>.05){player.rotation.y=Math.atan2(-worldX,-worldZ);const bob=Math.sin(performance.now()*.012);body.position.y=1.02+bob*.025;head.rotation.z=Math.sin(performance.now()*.004)*.035;armPivots.forEach((a,i)=>a.rotation.x=bob*(i?-.12:.12));tracks.forEach((t,i)=>t.rotation.x=bob*.035)}else{head.rotation.z*=.9;armPivots.forEach(a=>a.rotation.x*=.9)}cameraTarget.set(player.position.x,0,player.position.z);const horizontalDistance=Math.cos(cameraPitch)*cameraDistance;const target=new THREE.Vector3(player.position.x+Math.sin(cameraYaw)*horizontalDistance,Math.sin(cameraPitch)*cameraDistance,player.position.z+Math.cos(cameraYaw)*horizontalDistance);camera.position.lerp(target,1-Math.pow(.001,dt));camera.lookAt(cameraTarget);sun.position.set(player.position.x-12,28,player.position.z+10);sun.target.position.set(player.position.x,0,player.position.z);sun.target.updateMatrixWorld()}if(drone&&started){
+const clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);let dt=Math.min(clock.getDelta(),.04);if(started){let x=move.x+(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0),z=move.z+(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0);let l=Math.hypot(x,z)||1;x/=l;z/=l;const worldX=x*Math.cos(cameraYaw)+z*Math.sin(cameraYaw),worldZ=-x*Math.sin(cameraYaw)+z*Math.cos(cameraYaw);const nextX=THREE.MathUtils.clamp(player.position.x+worldX*driveSpeed*dt,-worldLimitX,worldLimitX),nextZ=THREE.MathUtils.clamp(player.position.z+worldZ*driveSpeed*dt,-worldLimitZ,worldLimitZ);if(!blockedAt(nextX,player.position.z))player.position.x=nextX;if(!blockedAt(player.position.x,nextZ))player.position.z=nextZ;for(const zone of zones){if(delivered<zone.need){const dx=player.position.x-zone.x,dz=player.position.z-zone.z,d=Math.hypot(dx,dz);if(d<zone.r){const a=Math.atan2(dz,dx);player.position.x=zone.x+Math.cos(a)*(zone.r+.15);player.position.z=zone.z+Math.sin(a)*(zone.r+.15)}}}if(Math.abs(worldX)+Math.abs(worldZ)>.05){player.rotation.y=Math.atan2(-worldX,-worldZ);const bob=Math.sin(performance.now()*.012);body.position.y=1.02+bob*.025;head.rotation.z=Math.sin(performance.now()*.004)*.035;armPivots.forEach((a,i)=>a.rotation.x=bob*(i?-.12:.12));tracks.forEach((t,i)=>t.rotation.x=bob*.035)}else{head.rotation.z*=.9;armPivots.forEach(a=>a.rotation.x*=.9)}cameraTarget.set(player.position.x,0,player.position.z);const horizontalDistance=Math.cos(cameraPitch)*cameraDistance;const target=new THREE.Vector3(player.position.x+Math.sin(cameraYaw)*horizontalDistance,Math.sin(cameraPitch)*cameraDistance,player.position.z+Math.cos(cameraYaw)*horizontalDistance);camera.position.lerp(target,1-Math.pow(.001,dt));camera.lookAt(cameraTarget);sun.position.set(player.position.x-12,28,player.position.z+10);sun.target.position.set(player.position.x,0,player.position.z);sun.target.updateMatrixWorld()}if(drone&&started){
  let destination;
  if(droneMode==="search"){
   if(droneCargo>=5+droneLevel)droneMode="return";
