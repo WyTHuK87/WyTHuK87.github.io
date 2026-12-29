@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090d18">
+<meta name="description" content="WYTHUK — портал проектов, приложений и инструментов.">
+<title>WYTHUK — Project Hub</title>
+<style>
+:root{color-scheme:dark;--bg:#090d18;--panel:#111827;--muted:#9aa8bd;--line:#253148;--text:#f4f7fb;--accent:#8b9cff;--cyan:#69e0d0}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#25366a 0,transparent 38%),var(--bg);color:var(--text);font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+header{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}
+.brand{font-weight:900;letter-spacing:.16em;font-size:20px}.brand span{color:var(--cyan)}
+nav{display:flex;gap:26px;color:var(--muted);font-size:14px}nav a:hover,.textlink:hover{color:var(--cyan)}
+.hero{padding:90px 0 64px;max-width:760px}.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:.17em;text-transform:uppercase}.dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 15px var(--cyan)}
+h1{font-size:clamp(48px,8vw,88px);line-height:.98;letter-spacing:-.065em;margin:22px 0}.gradient{background:linear-gradient(100deg,#fff 15%,#a7b5ff 58%,#69e0d0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(17px,2vw,20px);color:var(--muted);max-width:610px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{padding:12px 18px;border-radius:12px;font-weight:750;font-size:14px;border:1px solid var(--line);transition:.2s}.btn.primary{background:#e8edff;color:#101626;border-color:#e8edff}.btn:hover{transform:translateY(-2px)}
+.section{padding:34px 0 76px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:22px}.section h2{font-size:27px;letter-spacing:-.04em;margin:0}.sub{color:var(--muted);font-size:14px;margin:5px 0 0}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}.search{flex:1;min-width:220px;background:#0e1524;border:1px solid var(--line);border-radius:11px;padding:12px 14px;color:var(--text);font:inherit;outline:none}.search:focus{border-color:var(--accent)}
+.filter{background:#101827;color:var(--muted);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font:inherit;cursor:pointer}.filter.active{color:var(--text);border-color:#8797ff;background:#1a2340}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.card{background:linear-gradient(145deg,#141e30,#0e1522);border:1px solid var(--line);border-radius:17px;padding:21px;min-height:220px;display:flex;flex-direction:column;transition:.22s}.card:hover{transform:translateY(-4px);border-color:#6575b8;box-shadow:0 16px 40px #0003}.icon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:#253153;color:#cbd4ff;font-size:20px;font-weight:800}.tag{color:var(--cyan);font-size:11px;text-transform:uppercase;letter-spacing:.13em;font-weight:800;margin-top:18px}.card h3{margin:5px 0 7px;font-size:19px}.card p{color:var(--muted);font-size:14px;margin:0 0 18px}.card-foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;color:#c4cce0;font-size:13px}.arrow{font-size:18px;color:var(--cyan)}
+.empty{display:none;color:var(--muted);padding:24px;text-align:center;border:1px dashed var(--line);border-radius:14px}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:35px;padding:30px;border:1px solid var(--line);border-radius:18px;background:#101827aa}.about p{color:var(--muted);margin:8px 0 0}.about strong{font-size:15px}
+footer{border-top:1px solid #ffffff12;padding:25px 0 35px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.hero{padding-top:68px}}@media(max-width:560px){.wrap{width:min(100% - 28px,1120px)}nav{gap:14px;font-size:12px}.grid{grid-template-columns:1fr}.hero{padding:58px 0 45px}.about{grid-template-columns:1fr;padding:22px}.section{padding-bottom:54px}.section-head{align-items:start;flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><a class="brand" href="#">WYTHUK<span>.</span></a><nav><a href="#projects">Проекты</a><a href="#about">О портале</a><a href="https://github.com/WyTHuK87" target="_blank" rel="noopener">GitHub ↗</a></nav></header>
+<main>
+<section class="hero">
+<div class="eyebrow"><span class="dot"></span> PERSONAL PROJECT HUB</div>
+<h1><span class="gradient">Идеи.</span><br>Код. Результат.</h1>
+<p class="lead">Место, где собраны проекты WYTHUK: приложения, эксперименты и инструменты. Всё важное — в одной точке.</p>
+<div class="actions"><a class="btn primary" href="#projects">Смотреть проекты ↓</a><a class="btn" href="https://github.com/WyTHuK87" target="_blank" rel="noopener">Открыть GitHub ↗</a></div>
+</section>
+<section class="section" id="projects">
+<div class="section-head"><div><h2>Проекты</h2><p class="sub">Публичные разработки и эксперименты</p></div><span class="sub" id="count">4 проекта</span></div>
+<div class="tools"><input class="search" id="search" type="search" placeholder="Найти проект…" aria-label="Найти проект"><button class="filter active" data-filter="all">Все</button><button class="filter" data-filter="tools">Инструменты</button><button class="filter" data-filter="apps">Приложения</button><button class="filter" data-filter="lab">Эксперименты</button></div>
+<div class="grid" id="grid">
+<a class="card" data-category="tools" data-name="wvless vless конфигурации" href="https://github.com/WyTHuK87/wVless" target="_blank" rel="noopener"><div class="icon">V</div><div class="tag">Инструменты</div><h3>wVless</h3><p>Проект для работы с VLESS-конфигурациями.</p><div class="card-foot"><span>GitHub · Public</span><span class="arrow">↗</span></div></a>
+<a class="card" data-category="tools" data-name="wsoft wgen генератор" href="https://github.com/WyTHuK87/wsoft-wgen" target="_blank" rel="noopener"><div class="icon">W</div><div class="tag">Инструменты</div><h3>wsoft-wgen</h3><p>Инструментальный проект и эксперименты с генерацией.</p><div class="card-foot"><span>GitHub · Public</span><span class="arrow">↗</span></div></a>
+<a class="card" data-category="apps" data-name="audio аудио приложение" href="https://github.com/WyTHuK87/audio" target="_blank" rel="noopener"><div class="icon">♫</div><div class="tag">Приложения</div><h3>Audio</h3><p>Разработка в области аудио и мультимедиа.</p><div class="card-foot"><span>GitHub · Public</span><span class="arrow">↗</span></div></a>
+<a class="card" data-category="lab" data-name="vercel llmf эксперимент" href="https://github.com/WyTHuK87/vercel-llmf" target="_blank" rel="noopener"><div class="icon">✳</div><div class="tag">Эксперименты</div><h3>vercel-llmf</h3><p>Экспериментальный проект с веб-инструментами и AI.</p><div class="card-foot"><span>GitHub · Public</span><span class="arrow">↗</span></div></a>
+</div><div class="empty" id="empty">Ничего не найдено. Попробуй другой запрос.</div>
+</section>
+<section class="section" id="about"><div class="about"><div><div class="eyebrow">ABOUT WYTHUK</div><h2>Своя площадка для своих проектов.</h2></div><div><strong>Один адрес. Все разработки.</strong><p>Портал будет обновляться вместе с проектами. Здесь появятся новые релизы, описания, ссылки на демо и документация.</p></div></div></section>
+</main>
+<footer><span>© <span id="year"></span> WYTHUK. Сделано с интересом к технологиям.</span><a class="textlink" href="https://github.com/WyTHuK87" target="_blank" rel="noopener">GitHub ↗</a></footer>
+</div>
+<script>
+const cards=[...document.querySelectorAll('.card')],search=document.getElementById('search'),filters=[...document.querySelectorAll('.filter')],empty=document.getElementById('empty'),count=document.getElementById('count');let category='all';
+function update(){const q=search.value.trim().toLowerCase();let shown=0;cards.forEach(card=>{const ok=(category==='all'||card.dataset.category===category)&&(!q||(card.dataset.name+' '+card.innerText).toLowerCase().includes(q));card.style.display=ok?'flex':'none';if(ok)shown++});empty.style.display=shown?'none':'block';count.textContent=shown+' '+(shown===1?'проект':shown<5?'проекта':'проектов')}
+search.addEventListener('input',update);filters.forEach(b=>b.addEventListener('click',()=>{filters.forEach(x=>x.classList.remove('active'));b.classList.add('active');category=b.dataset.filter;update()}));document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body></html>
