@@ -1,0 +1,36 @@
+name: Keep the game catalog family-friendly
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/cleanup-games.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exclude unsuitable game categories
+        run: |
+          python3 - <<'PY'
+          import json, shutil
+          from pathlib import Path
+          root = Path.cwd()
+          registry = root / "games" / "registry.json"
+          data = json.loads(registry.read_text(encoding="utf-8"))
+          data["categories"] = [c for c in data.get("categories", []) if c.get("id") != "shooter"]
+          data["games"] = [g for g in data.get("games", []) if g.get("category") != "shooter" and g.get("slug") != "bomb-blast"]
+          registry.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          shutil.rmtree(root / "games" / "shooter", ignore_errors=True)
+          shutil.rmtree(root / "games" / "arcade" / "bomb-blast", ignore_errors=True)
+          print("Remaining games:", len(data["games"]))
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A games
+          git commit -m "Exclude unsuitable game categories from catalog"
+          git push
