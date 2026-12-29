@@ -1,7 +1,22 @@
 import { chromium } from 'playwright';
 import fs from 'node:fs/promises';
+import path from 'node:path';
+import http from 'node:http';
 
-const BASE = 'https://wyhthuk87.github.io/';
+const ROOT = process.cwd();
+const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.svg': 'image/svg+xml', '.mp3': 'audio/mpeg', '.ttf': 'font/ttf', '.woff': 'font/woff', '.woff2': 'font/woff2' };
+const server = http.createServer(async (req, res) => {
+  try {
+    const pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
+    const file = path.resolve(ROOT, '.' + pathname);
+    if (!file.startsWith(ROOT + path.sep)) { res.writeHead(403).end(); return; }
+    const data = await fs.readFile(file);
+    res.writeHead(200, { 'content-type': MIME[path.extname(file).toLowerCase()] || 'application/octet-stream' });
+    res.end(data);
+  } catch { res.writeHead(404).end('Not found'); }
+});
+await new Promise(resolve => server.listen(4173, '127.0.0.1', resolve));
+const BASE = 'http://127.0.0.1:4173/';
 const registryResponse = await fetch(BASE + 'games/registry.json', { cache: 'no-store' });
 if (!registryResponse.ok) throw new Error('Registry HTTP ' + registryResponse.status);
 const registry = await registryResponse.json();
@@ -71,6 +86,7 @@ try {
   }
 } finally {
   await browser.close();
+  server.close();
 }
 
 await fs.mkdir('test-results', { recursive: true });
