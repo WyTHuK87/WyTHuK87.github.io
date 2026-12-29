@@ -15,12 +15,6 @@
       "color": "#ec4899"
     },
     {
-      "id": "shooter",
-      "label": "Стрелялки",
-      "emoji": "🎯",
-      "color": "#ef4444"
-    },
-    {
       "id": "racing",
       "label": "Гонки",
       "emoji": "🏎️",
@@ -127,19 +121,6 @@
       "description": "Уворачивайся от препятствий и проверяй свою реакцию."
     },
     {
-      "slug": "alien-battle",
-      "name": "Битва с пришельцами",
-      "category": "shooter",
-      "path": "games/shooter/alien-battle/index.html",
-      "tech": "phaser",
-      "tags": [
-        "aliens",
-        "top-down",
-        "survival"
-      ],
-      "description": "Сражайся с пришельцами на арене и продержись как можно дольше."
-    },
-    {
       "slug": "antigravity",
       "name": "Антигравитация",
       "category": "platformer",
@@ -187,30 +168,6 @@
         "arcade-sports"
       ],
       "description": "Забрасывай мяч в баскетбольное кольцо."
-    },
-    {
-      "slug": "bird-shooter",
-      "name": "Охота на птиц",
-      "category": "shooter",
-      "path": "games/shooter/bird-shooter/index.html",
-      "tech": "phaser",
-      "tags": [
-        "aim",
-        "reflex"
-      ],
-      "description": "Следи за летящими птицами и проверяй меткость."
-    },
-    {
-      "slug": "bomb-blast",
-      "name": "Цепная реакция",
-      "category": "arcade",
-      "path": "games/arcade/bomb-blast/index.html",
-      "tech": "phaser",
-      "tags": [
-        "explosions",
-        "timing"
-      ],
-      "description": "Выбирай момент взрыва и запускай цепную реакцию."
     },
     {
       "slug": "boom-dots",
@@ -325,19 +282,6 @@
         "crush"
       ],
       "description": "Разбивай комбинации конфет и зарабатывай очки."
-    },
-    {
-      "slug": "cannon-blaster",
-      "name": "Пушечный залп",
-      "category": "shooter",
-      "path": "games/shooter/cannon-blaster/index.html",
-      "tech": "phaser",
-      "tags": [
-        "cannon",
-        "physics",
-        "aim"
-      ],
-      "description": "Наводи пушку и поражай цели ядрами."
     },
     {
       "slug": "cargo-stack",
@@ -681,30 +625,6 @@
       "description": "Беги без остановки и уворачивайся от препятствий."
     },
     {
-      "slug": "fighter-fury",
-      "name": "Воздушный бой",
-      "category": "shooter",
-      "path": "games/shooter/fighter-fury/index.html",
-      "tech": "phaser",
-      "tags": [
-        "jet",
-        "side-scroll"
-      ],
-      "description": "Управляй истребителем в динамичной воздушной аркаде."
-    },
-    {
-      "slug": "fighter-jet",
-      "name": "Истребитель",
-      "category": "shooter",
-      "path": "games/shooter/fighter-jet/index.html",
-      "tech": "phaser",
-      "tags": [
-        "jet",
-        "top-down"
-      ],
-      "description": "Сражайся на истребителе, видя поле сверху."
-    },
-    {
       "slug": "flappy",
       "name": "Птичка",
       "category": "arcade",
@@ -838,30 +758,6 @@
         "pick"
       ],
       "description": "Выбирай безопасную стеклянную плитку и не упади."
-    },
-    {
-      "slug": "gunman",
-      "name": "Дуэль",
-      "category": "shooter",
-      "path": "games/shooter/gunman/index.html",
-      "tech": "phaser",
-      "tags": [
-        "western",
-        "quickdraw"
-      ],
-      "description": "Победи соперника в быстрой дуэли."
-    },
-    {
-      "slug": "gun-run",
-      "name": "Беги и стреляй",
-      "category": "shooter",
-      "path": "games/shooter/gun-run/index.html",
-      "tech": "phaser",
-      "tags": [
-        "run-gun",
-        "side-scroll"
-      ],
-      "description": "Беги вперёд и преодолевай препятствия в динамичном бою."
     },
     {
       "slug": "hex-puzzle",
@@ -1135,18 +1031,6 @@
       "description": "Защищай свою планету от космических захватчиков."
     },
     {
-      "slug": "projectile-enemy",
-      "name": "Уклоняйся и атакуй",
-      "category": "shooter",
-      "path": "games/shooter/projectile-enemy/index.html",
-      "tech": "phaser",
-      "tags": [
-        "bullet-hell",
-        "reflex"
-      ],
-      "description": "Уворачивайся от дальних атак и контратакуй."
-    },
-    {
       "slug": "quiz",
       "name": "Викторина",
       "category": "word-quiz",
@@ -1196,18 +1080,6 @@
       "description": "Гоняй по трассе и лавируй между машинами."
     },
     {
-      "slug": "robot-destruction",
-      "name": "Уничтожение роботов",
-      "category": "shooter",
-      "path": "games/shooter/robot-destruction/index.html",
-      "tech": "phaser",
-      "tags": [
-        "robots",
-        "blaster"
-      ],
-      "description": "Останавливай наступающих роботов."
-    },
-    {
       "slug": "screw-master",
       "name": "Мастер винтов",
       "category": "puzzle",
@@ -1232,18 +1104,6 @@
       "description": "Пробегай через теневой мир и избегай опасностей."
     },
     {
-      "slug": "shadow-shooter",
-      "name": "Теневой стрелок",
-      "category": "shooter",
-      "path": "games/shooter/shadow-shooter/index.html",
-      "tech": "phaser",
-      "tags": [
-        "stealth",
-        "shooter"
-      ],
-      "description": "Находи противников в тени и поражай цели."
-    },
-    {
       "slug": "shape-collector",
       "name": "Собирай фигуры",
       "category": "arcade",
@@ -1266,30 +1126,6 @@
         "kids"
       ],
       "description": "Подбирай фигуры к подходящим отверстиям."
-    },
-    {
-      "slug": "shoot-enemy",
-      "name": "Останови врагов",
-      "category": "shooter",
-      "path": "games/shooter/shoot-enemy/index.html",
-      "tech": "phaser",
-      "tags": [
-        "aim",
-        "reflex"
-      ],
-      "description": "Останавливай противников, пока они не добрались до тебя."
-    },
-    {
-      "slug": "shooter",
-      "name": "Арена стрелка",
-      "category": "shooter",
-      "path": "games/shooter/shooter/index.html",
-      "tech": "phaser",
-      "tags": [
-        "arena",
-        "top-down"
-      ],
-      "description": "Сражайся с противниками на арене."
     },
     {
       "slug": "signal-circuit",
@@ -1351,30 +1187,6 @@
         "classic"
       ],
       "description": "Бросай кубик, поднимайся по лестницам и избегай змей."
-    },
-    {
-      "slug": "sniper",
-      "name": "Меткий стрелок",
-      "category": "shooter",
-      "path": "games/shooter/sniper/index.html",
-      "tech": "phaser",
-      "tags": [
-        "scope",
-        "precision"
-      ],
-      "description": "Целься точно и попадай с первого выстрела."
-    },
-    {
-      "slug": "space-fighter",
-      "name": "Космический истребитель",
-      "category": "shooter",
-      "path": "games/shooter/space-fighter/index.html",
-      "tech": "phaser",
-      "tags": [
-        "space",
-        "dogfight"
-      ],
-      "description": "Сражайся в космосе среди астероидов."
     },
     {
       "slug": "spaceman",
@@ -1474,19 +1286,6 @@
       "description": "Убегай от опасности как можно дольше."
     },
     {
-      "slug": "survivor",
-      "name": "Выживший",
-      "category": "shooter",
-      "path": "games/shooter/survivor/index.html",
-      "tech": "phaser",
-      "tags": [
-        "horde",
-        "survival",
-        "auto"
-      ],
-      "description": "Выживай среди бесконечных волн противников."
-    },
-    {
       "slug": "table-tennis",
       "name": "Настольный теннис",
       "category": "sports",
@@ -1509,18 +1308,6 @@
         "reflex"
       ],
       "description": "Успевай нажимать на цели, пока они не исчезли."
-    },
-    {
-      "slug": "tee-shooter",
-      "name": "Меткий выстрел",
-      "category": "shooter",
-      "path": "games/shooter/tee-shooter/index.html",
-      "tech": "phaser",
-      "tags": [
-        "aim",
-        "tee"
-      ],
-      "description": "Целься и выполняй меткие броски по мишеням."
     },
     {
       "slug": "tetris",
@@ -1595,18 +1382,6 @@
       "description": "Пройди пятый уровень с необычными правилами."
     },
     {
-      "slug": "thunder-god",
-      "name": "Повелитель грома",
-      "category": "shooter",
-      "path": "games/shooter/thunder-god/index.html",
-      "tech": "phaser",
-      "tags": [
-        "thunder",
-        "power"
-      ],
-      "description": "Поражай противников ударами молнии."
-    },
-    {
       "slug": "tic-tac-toe",
       "name": "Крестики-нолики",
       "category": "board",
@@ -1630,30 +1405,6 @@
         "classic"
       ],
       "description": "Нажимай только на тёмные плитки и не ошибайся."
-    },
-    {
-      "slug": "tower-shooter",
-      "name": "Защита башни",
-      "category": "shooter",
-      "path": "games/shooter/tower-shooter/index.html",
-      "tech": "phaser",
-      "tags": [
-        "defense",
-        "tower"
-      ],
-      "description": "Защищай башню от наступающих волн противников."
-    },
-    {
-      "slug": "trench-defence",
-      "name": "Оборона окопа",
-      "category": "shooter",
-      "path": "games/shooter/trench-defence/index.html",
-      "tech": "phaser",
-      "tags": [
-        "defense",
-        "war"
-      ],
-      "description": "Удерживай оборону и не пропускай противников."
     },
     {
       "slug": "two-cars",
@@ -1690,18 +1441,6 @@
         "binary"
       ],
       "description": "Расставляй плитки так, чтобы не было трёх одинаковых подряд."
-    },
-    {
-      "slug": "vaccine-shooter",
-      "name": "Защита от вирусов",
-      "category": "shooter",
-      "path": "games/shooter/vaccine-shooter/index.html",
-      "tech": "phaser",
-      "tags": [
-        "health",
-        "shooter"
-      ],
-      "description": "Защищайся от вирусов в аркадной игре."
     },
     {
       "slug": "whack-a-bug",
@@ -1786,18 +1525,6 @@
         "minimal"
       ],
       "description": "Запри точку внутри нарисованной линии."
-    },
-    {
-      "slug": "window-shooter",
-      "name": "Стрелок у окна",
-      "category": "shooter",
-      "path": "games/shooter/window-shooter/index.html",
-      "tech": "phaser",
-      "tags": [
-        "aim",
-        "reflex"
-      ],
-      "description": "Попадай по целям через окно."
     }
   ]
 }
