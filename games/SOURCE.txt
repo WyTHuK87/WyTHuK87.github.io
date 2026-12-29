@@ -1,0 +1,4 @@
+Game source collection: https://github.com/sausi-7/games
+Original author: Saurabh Singh
+License: MIT. Original LICENSE is preserved in this directory.
+WyTHuK localization and catalog modifications are separate changes.
