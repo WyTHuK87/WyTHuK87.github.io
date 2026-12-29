@@ -35,7 +35,7 @@
   },
   "spritesheets": {
     "player": {
-      "path": "assets/spritesheet.png",
+      "path": "assets/snake.png",
       "frameWidth": 103,
       "frameHeight": 158
     }
