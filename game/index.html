@@ -154,7 +154,7 @@ const clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);
     scene.remove(droneTarget);const index=trash.indexOf(droneTarget);if(index>=0)trash.splice(index,1);
     droneTarget=null;droneCargo++;
     if(trash.length<9){for(let i=0;i<10;i++)addTrash((Math.random()-.5)*34,(Math.random()-.5)*34)}
-    if(droneCargo>=5)droneMode="return";
+    if(droneCargo>=5+droneLevel)droneMode="return";
    }}else{dronePickupTimer=0}
   }
  }
