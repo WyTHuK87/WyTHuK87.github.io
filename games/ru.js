@@ -98,12 +98,9 @@
     const direct = dict.get(value.trim());
     if (direct) return value.replace(value.trim(), direct);
     let out = value;
-    for (const [en, ru] of phrases) out = out.replace(new RegExp(en.replace(/[.*+?^${}()|[\]\\]/g, '\\\\  const tr = value => {
-    if (typeof value !== 'string') return value;
-    const direct = dict.get(value.trim());
-    if (direct) return value.replace(value.trim(), direct);
-    return value.replace(/How to Play|Tap to Start|Tap to Play|Click to Start|Click to Play|Game Over|GAME OVER|Level Complete|Score:|SCORE:|Score|SCORE|Time:|TIME:|Time|Restart|Try Again|New Game|High Score|Your Score|Pause|Resume|Continue|Settings|Loading\.\.\./g, s => dict.get(s) || s);
-  };'), 'gi'), ru);
+    for (const [en, ru] of phrases) {
+      if (out.includes(en)) out = out.split(en).join(ru);
+    }
     return out;
   };
   const patchPhaser = () => {
