@@ -34,12 +34,19 @@ try {
   for (const game of registry.games || []) {
     const errors = [];
     const failedRequests = [];
+    const badResponses = [];
     page.removeAllListeners('pageerror');
     page.removeAllListeners('console');
     page.removeAllListeners('requestfailed');
+    page.removeAllListeners('response');
     page.on('pageerror', e => errors.push(String(e.message || e)));
     page.on('console', msg => {
       if (msg.type() === 'error') errors.push('console: ' + msg.text());
+    });
+    page.on('response', response => {
+      if (response.status() >= 400) {
+        badResponses.push({ url: response.url(), status: response.status() });
+      }
     });
     page.on('requestfailed', req => {
       const failure = req.failure()?.errorText || 'request failed';
@@ -71,15 +78,19 @@ try {
     const sameOriginFailures = failedRequests.filter(x => {
       try { return new URL(x.url).origin === new URL(BASE).origin; } catch { return false; }
     });
+    const sameOriginBadResponses = badResponses.filter(x => {
+      try { return new URL(x.url).origin === new URL(BASE).origin && !x.url.endsWith('/favicon.ico'); } catch { return false; }
+    });
     const fatal = status === null || status >= 400 || !!navigationError ||
       (!ui.canvas && ui.textLength < 12 && ui.controls === 0) ||
-      errors.some(x => /uncaught|syntaxerror|referenceerror|typeerror/i.test(x));
+      sameOriginBadResponses.length > 0 ||
+      errors.some(x => /uncaught|syntaxerror|referenceerror|typeerror|cannot read properties|is not a function|is not defined/i.test(x));
 
     results.push({
       slug: game.slug, name: game.name, path: game.path, status,
       navigationError, ui, errors: errors.slice(0, 12),
-      failedRequests: failedRequests.slice(0, 20),
-      sameOriginFailures, fatal
+      failedRequests: failedRequests.slice(0, 20), badResponses: badResponses.slice(0, 20),
+      sameOriginFailures, sameOriginBadResponses, fatal
     });
     console.log(JSON.stringify({ slug: game.slug, status, fatal, errors: errors.length,
       failedRequests: failedRequests.length, ui }));
