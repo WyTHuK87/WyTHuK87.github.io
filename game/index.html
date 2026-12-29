@@ -24,7 +24,7 @@ const scene=new THREE.Scene();scene.background=new THREE.Color(0x9ab5a0);scene.f
 const camera=new THREE.PerspectiveCamera(54,innerWidth/innerHeight,.1,900);let cameraYaw=Math.atan2(8,12),cameraDistance=Math.hypot(8,12),cameraPitch=Math.atan2(11,cameraDistance),cameraPointer=null,cameraLastX=0,cameraLastY=0;const cameraTarget=new THREE.Vector3();
 const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'}); renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;document.body.appendChild(renderer.domElement);renderer.domElement.addEventListener('pointerdown',e=>{if(!started||e.target!==renderer.domElement)return;cameraPointer=e.pointerId;cameraLastX=e.clientX;cameraLastY=e.clientY;renderer.domElement.setPointerCapture(e.pointerId)});renderer.domElement.addEventListener('pointermove',e=>{if(cameraPointer!==e.pointerId)return;const dx=e.clientX-cameraLastX,dy=e.clientY-cameraLastY;cameraYaw-=dx*.008;cameraPitch=THREE.MathUtils.clamp(cameraPitch-dy*.006,.18,1.28);cameraLastX=e.clientX;cameraLastY=e.clientY});function endCameraDrag(e){if(cameraPointer===e.pointerId)cameraPointer=null}renderer.domElement.addEventListener('pointerup',endCameraDrag);renderer.domElement.addEventListener('pointercancel',endCameraDrag);
 scene.add(new THREE.HemisphereLight(0xe4f6df,0x514b3d,1.8));
-const sun=new THREE.DirectionalLight(0xffedc4,3.0);sun.position.set(-12,28,10);sun.castShadow=true;sun.shadow.mapSize.set(1536,1536);sun.shadow.camera.left=-78;sun.shadow.camera.right=78;sun.shadow.camera.top=78;sun.shadow.camera.bottom=-78;sun.shadow.camera.far=240;sun.shadow.bias=-.00018;sun.shadow.normalBias=.035;sun.shadow.radius=3;scene.add(sun);scene.add(sun.target);
+const sun=new THREE.DirectionalLight(0xffedc4,3.0);sun.position.set(-12,28,10);sun.castShadow=true;sun.shadow.mapSize.set(1536,1536);sun.shadow.camera.left=-78;sun.shadow.camera.right=78;sun.shadow.camera.top=78;sun.shadow.camera.bottom=-78;sun.shadow.camera.far=240;sun.shadow.camera.updateProjectionMatrix();sun.shadow.bias=-.00018;sun.shadow.normalBias=.035;sun.shadow.radius=3;scene.add(sun);scene.add(sun.target);
 const mat=(c,r=.9)=>new THREE.MeshStandardMaterial({color:c,roughness:r});
 const groundMat=mat(0x827c61),deadMat=mat(0x9a8b68),greenMat=mat(0x5e9b55),leafMat=mat(0x6ab66b),darkLeaf=mat(0x347e50),trashMats=[new THREE.MeshStandardMaterial({color:0x5c6e70,metalness:.48,roughness:.48}),new THREE.MeshStandardMaterial({color:0x9b6946,metalness:.28,roughness:.62}),new THREE.MeshStandardMaterial({color:0xb7aa75,metalness:.12,roughness:.72}),new THREE.MeshStandardMaterial({color:0x526c8c,metalness:.62,roughness:.38})];
 // Процедурная текстура пыльной почвы: мелкое зерно, галька и тонкие трещины.
@@ -50,7 +50,14 @@ const player=new THREE.Group();scene.add(player);
 // Оригинальный маленький робот-утилизатор: жёлтый корпус, гусеницы и выразительные оптические сенсоры.
 const robotYellow=mat(0xd69b36),robotLight=mat(0xf0c45b),robotDark=mat(0x39464a),rubber=mat(0x242e31),glass=new THREE.MeshStandardMaterial({color:0x8ed6d0,metalness:.35,roughness:.18,emissive:0x183d3b});
 const body=new THREE.Mesh(new THREE.BoxGeometry(.95,.9,.68),robotYellow);body.position.y=1.02;body.castShadow=true;player.add(body);
-const frontPlate=new THREE.Mesh(new THREE.BoxGeometry(.72,.48,.055),robotLight);frontPlate.position.set(0,1.04,-.36);player.add(frontPlate);
+const frontPlate=new THREE.Mesh(new THREE.BoxGeometry(.72,.48,.055),robotLight);frontPlate.position.set(0,1.04,-.36);frontPlate.castShadow=true;player.add(frontPlate);
+// Мелкие крепления, сервисная панель и вентиляционные прорези на корпусе.
+const boltMat=new THREE.MeshStandardMaterial({color:0x687579,metalness:.82,roughness:.3});
+for(const x of [-.29,.29])for(const y of [.86,1.22]){const bolt=new THREE.Mesh(new THREE.SphereGeometry(.035,10,8),boltMat);bolt.position.set(x,y,-.405);player.add(bolt)}
+const servicePlate=new THREE.Mesh(new THREE.BoxGeometry(.34,.16,.035),mat(0x52645e,.55));servicePlate.position.set(0,1.05,-.407);player.add(servicePlate);
+for(let i=0;i<4;i++){const vent=new THREE.Mesh(new THREE.BoxGeometry(.055,.018,.018),mat(0x263536,.5));vent.position.set(-.09+i*.06,1.05,-.43);player.add(vent)}
+const sidePanel=new THREE.Mesh(new THREE.BoxGeometry(.055,.42,.34),boltMat);sidePanel.position.set(.49,1.03,.02);player.add(sidePanel);
+for(const side of [-1,1]){const lamp=new THREE.Mesh(new THREE.SphereGeometry(.055,12,10),new THREE.MeshStandardMaterial({color:0xa9f2c7,emissive:0x3eaa7a,emissiveIntensity:1.2}));lamp.position.set(side*.51,1.43,-.16);player.add(lamp)}
 const head=new THREE.Group();head.position.set(0,1.72,-.06);player.add(head);
 const headBox=new THREE.Mesh(new THREE.BoxGeometry(.78,.42,.55),robotYellow);headBox.castShadow=true;head.add(headBox);
 const brow=new THREE.Mesh(new THREE.BoxGeometry(.68,.1,.08),robotDark);brow.position.set(0,-.08,-.29);head.add(brow);
@@ -131,7 +138,25 @@ function updateZone(){
   toast("Открыта новая большая территория: "+z.name+"!");
  }
 }
-const trash=[];function addTrash(x,z){const g=new THREE.Group();const type=Math.random()<.22?3:Math.floor(Math.random()*3);let mesh=new THREE.Mesh(type===0?new THREE.CylinderGeometry(.22,.25,.48,8):type===1?new THREE.BoxGeometry(.42,.32,.38):new THREE.DodecahedronGeometry(.28,0),trashMats[type]);mesh.position.y=.23;mesh.rotation.set(Math.random(),Math.random(),Math.random());mesh.castShadow=true;g.add(mesh);g.position.set(x,0,z);g.userData.kind=type;scene.add(g);trash.push(g)}
+const trash=[];function addTrash(x,z){
+ const g=new THREE.Group(),type=Math.random()<.22?3:Math.floor(Math.random()*3);
+ let mesh;
+ if(type===0){
+  mesh=new THREE.Mesh(new THREE.CylinderGeometry(.22,.25,.48,12),trashMats[type]);
+  const band=new THREE.Mesh(new THREE.TorusGeometry(.235,.035,7,18),boltMat);band.position.y=-.08;mesh.add(band);
+  const lid=new THREE.Mesh(new THREE.CylinderGeometry(.205,.205,.045,12),boltMat);lid.position.y=.25;mesh.add(lid);
+ }else if(type===1){
+  mesh=new THREE.Mesh(new THREE.BoxGeometry(.42,.32,.38),trashMats[type]);
+  for(const x of [-.16,.16])for(const y of [-.11,.11]){const rivet=new THREE.Mesh(new THREE.SphereGeometry(.025,7,6),boltMat);rivet.position.set(x,y,-.195);mesh.add(rivet)}
+  const seam=new THREE.Mesh(new THREE.BoxGeometry(.025,.34,.395),boltMat);mesh.add(seam);
+ }else if(type===2){
+  mesh=new THREE.Mesh(new THREE.DodecahedronGeometry(.3,1),trashMats[type]);
+ }else{
+  mesh=new THREE.Mesh(new THREE.IcosahedronGeometry(.34,1),new THREE.MeshStandardMaterial({color:0x91a9b0,metalness:.78,roughness:.25,emissive:0x25383d}));
+ }
+ mesh.position.y=.23;mesh.rotation.set(Math.random()*.5,Math.random()*Math.PI,Math.random()*.5);mesh.castShadow=true;mesh.receiveShadow=true;g.add(mesh);
+ g.position.set(x,0,z);g.userData.kind=type;scene.add(g);trash.push(g);
+}
 for(let i=0;i<34;i++){let x,z;do{x=(Math.random()-.5)*32;z=(Math.random()-.5)*32}while(Math.hypot(x,z)<4);addTrash(x,z)}
 let scrap=0,coins=0,totalCollected=0,delivered=0;let move={x:0,z:0},keys={};let started=false;let driveSpeed=5,capacity=12,drone=null,cart=null,droneCargo=0,droneTarget=null,droneMode="search";let saveClock=0,dronePickupTimer=0;let speedLevel=0,capacityLevel=0,droneLevel=0,cartLevel=0;const MAX_LEVEL=5;const SAVE_KEY="wythuk_planet_rescue_v3";
 function hud(){ $('scrap').textContent=scrap;$('coins').textContent=coins;$('tankInfo').textContent=scrap>=capacity?"Бак полон · "+scrap+"/"+capacity:"Бак: "+scrap+"/"+capacity;$('tankFill').style.width=Math.min(100,scrap/capacity*100)+"%";$('tankBar').classList.toggle("full",scrap>=capacity);updateWorkshopAvailability();$('progress').style.width=Math.min(100,delivered/90*100)+'%';$('missionText').textContent='Сдано на базе: '+delivered+'/90 единиц';$('missionTitle').textContent=delivered>=30?'База снабжена! Продолжай сбор':'Миссия: очистить долину';}
