@@ -7,8 +7,9 @@
 // - Asset fallback system + proper setDisplaySize on obj/platform assets
 
 class GameScene extends Phaser.Scene {
-  constructor() {
+  constructor(initialConfig = null) {
     super('GameScene');
+    this.initialConfig = initialConfig;
 
     // Core config/state
     this.cfg = null;
@@ -62,7 +63,7 @@ class GameScene extends Phaser.Scene {
 
   preload() {
     // Load assets from config
-    const cfg = this.registry.get('cfg') || {};
+    const cfg = this.initialConfig || this.registry.get('cfg') || {};
     this.cfg = cfg;
 
     // Images
