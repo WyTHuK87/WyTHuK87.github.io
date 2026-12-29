@@ -78,7 +78,7 @@ function upgradeCost(kind){
  if(kind==="speed")return 30+speedLevel*25;
  if(kind==="capacity")return 25+capacityLevel*20;
  if(kind==="drone")return drone?90+droneLevel*45:70;
- return cart?45+cartLevel*30:55;
+ return cart?85+cartLevel*40:55;
 }
 function updateWorkshopAvailability(){
  const ready=(speedLevel<MAX_LEVEL&&coins>=upgradeCost("speed"))||
