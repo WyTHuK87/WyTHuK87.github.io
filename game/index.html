@@ -20,13 +20,21 @@
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
 const $=id=>document.getElementById(id);
-const scene=new THREE.Scene();scene.background=new THREE.Color(0x9ab5a0);scene.fog=new THREE.Fog(0x9ab5a0,24,66);
-const camera=new THREE.PerspectiveCamera(54,innerWidth/innerHeight,.1,120);let cameraYaw=Math.atan2(8,12),cameraDistance=Math.hypot(8,12),cameraPitch=Math.atan2(11,cameraDistance),cameraPointer=null,cameraLastX=0,cameraLastY=0;const cameraTarget=new THREE.Vector3();
-const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;document.body.appendChild(renderer.domElement);renderer.domElement.addEventListener('pointerdown',e=>{if(!started||e.target!==renderer.domElement)return;cameraPointer=e.pointerId;cameraLastX=e.clientX;cameraLastY=e.clientY;renderer.domElement.setPointerCapture(e.pointerId)});renderer.domElement.addEventListener('pointermove',e=>{if(cameraPointer!==e.pointerId)return;const dx=e.clientX-cameraLastX,dy=e.clientY-cameraLastY;cameraYaw-=dx*.008;cameraPitch=THREE.MathUtils.clamp(cameraPitch-dy*.006,.18,1.28);cameraLastX=e.clientX;cameraLastY=e.clientY});function endCameraDrag(e){if(cameraPointer===e.pointerId)cameraPointer=null}renderer.domElement.addEventListener('pointerup',endCameraDrag);renderer.domElement.addEventListener('pointercancel',endCameraDrag);
-scene.add(new THREE.HemisphereLight(0xe4f6df,0x514b3d,2.1));const sun=new THREE.DirectionalLight(0xffedc4,2.4);sun.position.set(-12,22,10);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);scene.add(sun);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x9ab5a0);scene.fog=new THREE.Fog(0x9ab5a0,150,340);
+const camera=new THREE.PerspectiveCamera(54,innerWidth/innerHeight,.1,900);let cameraYaw=Math.atan2(8,12),cameraDistance=Math.hypot(8,12),cameraPitch=Math.atan2(11,cameraDistance),cameraPointer=null,cameraLastX=0,cameraLastY=0;const cameraTarget=new THREE.Vector3();
+const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'}); renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;document.body.appendChild(renderer.domElement);renderer.domElement.addEventListener('pointerdown',e=>{if(!started||e.target!==renderer.domElement)return;cameraPointer=e.pointerId;cameraLastX=e.clientX;cameraLastY=e.clientY;renderer.domElement.setPointerCapture(e.pointerId)});renderer.domElement.addEventListener('pointermove',e=>{if(cameraPointer!==e.pointerId)return;const dx=e.clientX-cameraLastX,dy=e.clientY-cameraLastY;cameraYaw-=dx*.008;cameraPitch=THREE.MathUtils.clamp(cameraPitch-dy*.006,.18,1.28);cameraLastX=e.clientX;cameraLastY=e.clientY});function endCameraDrag(e){if(cameraPointer===e.pointerId)cameraPointer=null}renderer.domElement.addEventListener('pointerup',endCameraDrag);renderer.domElement.addEventListener('pointercancel',endCameraDrag);
+scene.add(new THREE.HemisphereLight(0xe4f6df,0x514b3d,1.8));
+const sun=new THREE.DirectionalLight(0xffedc4,3.0);sun.position.set(-12,28,10);sun.castShadow=true;sun.shadow.mapSize.set(1536,1536);sun.shadow.camera.left=-78;sun.shadow.camera.right=78;sun.shadow.camera.top=78;sun.shadow.camera.bottom=-78;sun.shadow.camera.far=240;sun.shadow.bias=-.00018;sun.shadow.normalBias=.035;sun.shadow.radius=3;scene.add(sun);scene.add(sun.target);
 const mat=(c,r=.9)=>new THREE.MeshStandardMaterial({color:c,roughness:r});
-const groundMat=mat(0x827c61),deadMat=mat(0x9a8b68),greenMat=mat(0x5e9b55),leafMat=mat(0x6ab66b),darkLeaf=mat(0x347e50),trashMats=[mat(0x5c6e70),mat(0x9b6946),mat(0xb7aa75),mat(0x526c8c)];
-const ground=new THREE.Mesh(new THREE.PlaneGeometry(100,100,1,1),groundMat);ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+const groundMat=mat(0x827c61),deadMat=mat(0x9a8b68),greenMat=mat(0x5e9b55),leafMat=mat(0x6ab66b),darkLeaf=mat(0x347e50),trashMats=[new THREE.MeshStandardMaterial({color:0x5c6e70,metalness:.48,roughness:.48}),new THREE.MeshStandardMaterial({color:0x9b6946,metalness:.28,roughness:.62}),new THREE.MeshStandardMaterial({color:0xb7aa75,metalness:.12,roughness:.72}),new THREE.MeshStandardMaterial({color:0x526c8c,metalness:.62,roughness:.38})];
+// Процедурная текстура пыльной почвы: мелкое зерно, галька и тонкие трещины.
+const dirtCanvas=document.createElement('canvas');dirtCanvas.width=dirtCanvas.height=512;
+const dirtCtx=dirtCanvas.getContext('2d');dirtCtx.fillStyle='#827c61';dirtCtx.fillRect(0,0,512,512);
+for(let i=0;i<18000;i++){const v=65+Math.random()*90;dirtCtx.fillStyle='rgba('+v+','+(v*.94)+','+(v*.78)+','+(.035+Math.random()*.09)+')';const r=.4+Math.random()*1.8;dirtCtx.fillRect(Math.random()*512,Math.random()*512,r,r)}
+for(let i=0;i<85;i++){let x=Math.random()*512,y=Math.random()*512;dirtCtx.strokeStyle='rgba(45,43,33,.12)';dirtCtx.lineWidth=.5+Math.random()*.8;dirtCtx.beginPath();dirtCtx.moveTo(x,y);for(let j=0;j<3;j++){x+=(Math.random()-.5)*22;y+=(Math.random()-.5)*22;dirtCtx.lineTo(x,y)}dirtCtx.stroke()}
+const dirtTexture=new THREE.CanvasTexture(dirtCanvas);dirtTexture.wrapS=dirtTexture.wrapT=THREE.RepeatWrapping;dirtTexture.repeat.set(140,46);dirtTexture.colorSpace=THREE.SRGBColorSpace;dirtTexture.anisotropy=renderer.capabilities.getMaxAnisotropy();
+groundMat.map=dirtTexture;groundMat.color.set(0xffffff);groundMat.roughness=1;groundMat.needsUpdate=true;
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(1100,180,1,1),groundMat);ground.position.x=260;ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
 const terrain=new THREE.Group();scene.add(terrain);
 // Разнообразные участки почвы: выжженные пятна, солончаки, грязевые лужи и каменистые гряды.
 const patchMats=[mat(0x71694f),mat(0xaaa078),mat(0x5d6250),mat(0x8b7659),mat(0x657d70)];
@@ -66,13 +74,67 @@ const sign=new THREE.Mesh(new THREE.BoxGeometry(2.7,.58,.14),mat(0xa6d978));sign
 for(let i=0;i<3;i++){const bin=new THREE.Mesh(new THREE.BoxGeometry(.85,1.15,.85),mat([0x527f70,0x9a8b55,0x526d91][i]));bin.position.set(-2.2+i*2.2,.72,2.5);bin.castShadow=true;base.add(bin)}
 const beacon=new THREE.PointLight(0xa9f28a,2.5,12);beacon.position.set(0,4,1);base.add(beacon);
 
-const zones=[{name:"Старая фабрика",x:24,z:-20,r:10,need:10,color:0x9a7957,desc:"Ржавые детали и промышленный лом"},{name:"Городские руины",x:-25,z:-22,r:11,need:30,color:0x72818a,desc:"Электронный мусор и редкие компоненты"},{name:"Большая свалка",x:25,z:25,r:12,need:60,color:0x8c7950,desc:"Ценные сплавы и крупные отходы"}];
-for(const zone of zones){const marker=new THREE.Group();marker.position.set(zone.x,0,zone.z);const ring=new THREE.Mesh(new THREE.TorusGeometry(zone.r,.12,8,48),mat(zone.color));ring.rotation.x=Math.PI/2;ring.position.y=.08;marker.add(ring);const beacon=new THREE.Mesh(new THREE.CylinderGeometry(.12,.12,3,8),new THREE.MeshBasicMaterial({color:zone.color}));beacon.position.y=1.5;marker.add(beacon);const glow=new THREE.PointLight(zone.color,1.3,10);glow.position.y=3;marker.add(glow);scene.add(marker);zone.marker=marker;zone.spawned=false}
-function updateZone(){for(const z of zones){if(delivered>=z.need&&!z.spawned){z.spawned=true;for(let i=0;i<16;i++)addTrash(z.x+(Math.random()-.5)*z.r*1.5,z.z+(Math.random()-.5)*z.r*1.5);toast("Открыта новая территория: "+z.name+"!")}if(z.marker)z.marker.children[0].material.color.setHex(delivered>=z.need?0x9fe58b:0x665f50)}}
+// Каждая новая территория находится за пределами предыдущей и открывает новый участок мира.
+const zones=[
+ {name:"Старая фабрика",x:105,z:0,r:36,need:10,color:0x9a7957,biome:"factory",count:46,spawned:false},
+ {name:"Городские руины",x:245,z:0,r:46,need:40,color:0x72818a,biome:"city",count:64,spawned:false},
+ {name:"Большая свалка",x:425,z:0,r:58,need:90,color:0x8c7950,biome:"dump",count:88,spawned:false}
+];
+let worldLimitX=42,worldLimitZ=42;
+const zoneMats={factory:mat(0x74634e),city:mat(0x657078),dump:mat(0x80704e)};
+function zoneProp(group,geo,material,x,y,z,rx=0,ry=0,rz=0){const m=new THREE.Mesh(geo,material);m.position.set(x,y,z);m.rotation.set(rx,ry,rz);m.castShadow=true;m.receiveShadow=true;group.add(m);return m}
+function buildZone(z){
+ const g=new THREE.Group();const r=z.r;
+ const floor=zoneProp(g,new THREE.CircleGeometry(r*1.04,72),zoneMats[z.biome],z.x,.035,z.z,-Math.PI/2);
+ floor.material=zoneMats[z.biome];floor.material.roughness=.98;
+ const rim=zoneProp(g,new THREE.TorusGeometry(r,.28,10,96),mat(z.color,.72),z.x,.16,z.z,Math.PI/2);
+ rim.material.emissive=new THREE.Color(z.color);rim.material.emissiveIntensity=.08;
+ for(let i=0;i<Math.floor(r*1.15);i++){
+  const a=Math.random()*Math.PI*2,d=r*(.25+Math.random()*.72),x=z.x+Math.cos(a)*d,zz=z.z+Math.sin(a)*d*.72;
+  const rock=zoneProp(g,new THREE.DodecahedronGeometry(.6+Math.random()*2.2,1),i%3?deadMat:patchMats[i%patchMats.length],x,.25+Math.random()*.3,zz);
+  rock.scale.set(.8+Math.random()*1.3,.35+Math.random()*.55,.7+Math.random()*.8);rock.rotation.y=Math.random()*Math.PI;
+ }
+ for(let i=0;i<Math.floor(r*.8);i++){
+  const a=Math.random()*Math.PI*2,d=Math.random()*r*.92,x=z.x+Math.cos(a)*d,zz=z.z+Math.sin(a)*d*.68;
+  const shrub=new THREE.Group();
+  for(let j=0;j<4;j++){const twig=new THREE.Mesh(new THREE.CylinderGeometry(.025,.07,.45+Math.random()*.55,5),mat(0x66543d));twig.position.set((Math.random()-.5)*.45,.25,(Math.random()-.5)*.45);twig.rotation.z=(Math.random()-.5)*1.1;shrub.add(twig)}
+  shrub.position.set(x,0,zz);g.add(shrub);
+ }
+ // Themed landmarks make each region visually distinct.
+ if(z.biome==="factory"){
+  for(let i=0;i<4;i++){const x=z.x+(i-1.5)*10,zz=z.z-13-(i%2)*8;
+   zoneProp(g,new THREE.BoxGeometry(8,7,7),mat(0x665b4c),x,3.5,zz);
+   zoneProp(g,new THREE.BoxGeometry(8.5,.45,7.5),mat(0x423e37),x,7.1,zz);
+   for(let w=-1;w<=1;w++)zoneProp(g,new THREE.BoxGeometry(1.1,2.2,.12),mat(0x263b3b,.3),x+w*2.2,3.8,zz-3.57);
+  }
+  zoneProp(g,new THREE.CylinderGeometry(1.25,1.5,15,12),mat(0x754c3b),z.x+25,7.5,z.z+17);
+ }else if(z.biome==="city"){
+  for(let i=0;i<8;i++){const x=z.x+(Math.random()-.5)*r*1.25,zz=z.z+(Math.random()-.5)*r*.9,h=5+Math.random()*16,w=5+Math.random()*7;
+   zoneProp(g,new THREE.BoxGeometry(w,h,w*.8),mat([0x58646a,0x77766b,0x4c575c][i%3]),x,h/2,zz,0,(Math.random()-.5)*.12,(Math.random()-.5)*.08);
+   for(let y=2;y<h-1;y+=3)for(let wx=-1;wx<=1;wx++)zoneProp(g,new THREE.BoxGeometry(.65,1.1,.08),mat(0x25383a,.35),x+wx*w*.24,y,zz-w*.405);
+  }
+ }else{
+  for(let i=0;i<12;i++){const x=z.x+(Math.random()-.5)*r*1.45,zz=z.z+(Math.random()-.5)*r,heap=zoneProp(g,new THREE.DodecahedronGeometry(3+Math.random()*5,1),trashMats[i%trashMats.length],x,1.5,zz);heap.scale.set(1.5,.55,1.1)}
+  for(let i=0;i<5;i++){const x=z.x+(Math.random()-.5)*r,zz=z.z+(Math.random()-.5)*r*.7;zoneProp(g,new THREE.CylinderGeometry(.7,1.1,3+Math.random()*3,9),mat(0x9b6946),x,2,zz,Math.random()*.4,0,Math.random()*.4)}
+ }
+ const beacon=new THREE.Group();beacon.position.set(z.x,0,z.z);g.add(beacon);
+ zoneProp(beacon,new THREE.CylinderGeometry(.22,.42,7,12),mat(z.color),0,3.5,0);
+ const lamp=zoneProp(beacon,new THREE.SphereGeometry(1,16,12),new THREE.MeshStandardMaterial({color:0xc9f59b,emissive:0x7dbd55,emissiveIntensity:1.5}),0,7.4,0);
+ const glow=new THREE.PointLight(z.color,2.2,36);glow.position.y=8;beacon.add(glow);
+ scene.add(g);z.group=g;
+}
+function updateZone(){
+ for(const z of zones)if(delivered>=z.need&&!z.spawned){
+  z.spawned=true;worldLimitX=Math.max(worldLimitX,z.x+z.r+14);worldLimitZ=Math.max(worldLimitZ,z.r+8);
+  buildZone(z);
+  for(let i=0;i<z.count;i++){const a=Math.random()*Math.PI*2,d=Math.sqrt(Math.random())*z.r*.88;addTrash(z.x+Math.cos(a)*d,z.z+Math.sin(a)*d*.68)}
+  toast("Открыта новая большая территория: "+z.name+"!");
+ }
+}
 const trash=[];function addTrash(x,z){const g=new THREE.Group();const type=Math.random()<.22?3:Math.floor(Math.random()*3);let mesh=new THREE.Mesh(type===0?new THREE.CylinderGeometry(.22,.25,.48,8):type===1?new THREE.BoxGeometry(.42,.32,.38):new THREE.DodecahedronGeometry(.28,0),trashMats[type]);mesh.position.y=.23;mesh.rotation.set(Math.random(),Math.random(),Math.random());mesh.castShadow=true;g.add(mesh);g.position.set(x,0,z);g.userData.kind=type;scene.add(g);trash.push(g)}
 for(let i=0;i<34;i++){let x,z;do{x=(Math.random()-.5)*32;z=(Math.random()-.5)*32}while(Math.hypot(x,z)<4);addTrash(x,z)}
 let scrap=0,coins=0,totalCollected=0,delivered=0;let move={x:0,z:0},keys={};let started=false;let driveSpeed=5,capacity=12,drone=null,cart=null,droneCargo=0,droneTarget=null,droneMode="search";let saveClock=0,dronePickupTimer=0;let speedLevel=0,capacityLevel=0,droneLevel=0,cartLevel=0;const MAX_LEVEL=5;const SAVE_KEY="wythuk_planet_rescue_v3";
-function hud(){ $('scrap').textContent=scrap;$('coins').textContent=coins;$('tankInfo').textContent=scrap>=capacity?"Бак полон · "+scrap+"/"+capacity:"Бак: "+scrap+"/"+capacity;$('tankFill').style.width=Math.min(100,scrap/capacity*100)+"%";$('tankBar').classList.toggle("full",scrap>=capacity);updateWorkshopAvailability();$('progress').style.width=Math.min(100,delivered/30*100)+'%';$('missionText').textContent='Сдано на базе: '+delivered+'/30 единиц';$('missionTitle').textContent=delivered>=30?'База снабжена! Продолжай сбор':'Миссия: очистить долину';}
+function hud(){ $('scrap').textContent=scrap;$('coins').textContent=coins;$('tankInfo').textContent=scrap>=capacity?"Бак полон · "+scrap+"/"+capacity:"Бак: "+scrap+"/"+capacity;$('tankFill').style.width=Math.min(100,scrap/capacity*100)+"%";$('tankBar').classList.toggle("full",scrap>=capacity);updateWorkshopAvailability();$('progress').style.width=Math.min(100,delivered/90*100)+'%';$('missionText').textContent='Сдано на базе: '+delivered+'/90 единиц';$('missionTitle').textContent=delivered>=30?'База снабжена! Продолжай сбор':'Миссия: очистить долину';}
 
 function upgradeCost(kind){
  if(kind==="speed")return 30+speedLevel*25;
@@ -111,7 +173,7 @@ function loadProgress(){try{
  const p=JSON.parse(localStorage.getItem(SAVE_KEY)||localStorage.getItem("wythuk_planet_rescue_v2")||"null");
  if(!p||![2,3].includes(p.version))return;
  scrap=Math.max(0,Math.min(Number(p.scrap)||0,500));coins=Math.max(0,Number(p.coins)||0);delivered=Math.max(0,Number(p.delivered)||0);
- for(const z of zones)z.spawned=delivered>=z.need;
+ for(const z of zones)z.spawned=false;worldLimitX=42;worldLimitZ=42;for(const z of zones)if(delivered>=z.need){worldLimitX=Math.max(worldLimitX,z.x+z.r+14);worldLimitZ=Math.max(worldLimitZ,z.r+8)}
  totalCollected=Math.max(0,Number(p.totalCollected)||0);
  speedLevel=p.speedLevel!=null?Math.max(0,Math.min(MAX_LEVEL,Number(p.speedLevel)||0)):Math.max(0,Math.min(MAX_LEVEL,Math.round(((Number(p.driveSpeed)||5)/5-1)/.15)));
  capacityLevel=p.capacityLevel!=null?Math.max(0,Math.min(MAX_LEVEL,Number(p.capacityLevel)||0)):Math.max(0,Math.min(MAX_LEVEL,Math.round(((Number(p.capacity)||12)-12-(p.hasCart?25:0))/15)));
@@ -120,7 +182,7 @@ function loadProgress(){try{
  driveSpeed=5*Math.pow(1.15,speedLevel);capacity=12+capacityLevel*15+(p.hasCart?25+cartLevel*15:0);
  droneCargo=Math.max(0,Math.min(Number(p.droneCargo)||0,5+droneLevel));
  if(p.hasDrone)spawnDrone();if(p.hasCart)spawnCart();
- if(p.player&&Number.isFinite(p.player.x)&&Number.isFinite(p.player.z)){player.position.x=THREE.MathUtils.clamp(p.player.x,-42,42);player.position.z=THREE.MathUtils.clamp(p.player.z,-42,42)}
+ if(p.player&&Number.isFinite(p.player.x)&&Number.isFinite(p.player.z)){player.position.x=THREE.MathUtils.clamp(p.player.x,-42,worldLimitX);player.position.z=THREE.MathUtils.clamp(p.player.z,-worldLimitZ,worldLimitZ)}
  hud();workshopRefresh();
  }catch(e){console.warn("Не удалось загрузить сохранение",e)}}
 
@@ -133,13 +195,13 @@ $('buyDrone').onclick=()=>{if(drone&&droneLevel>=MAX_LEVEL)return toast('Дро�
 $('buyCart').onclick=()=>{if(cart&&cartLevel>=MAX_LEVEL)return toast('Тележка уже полностью улучшена');const c=upgradeCost('cart');buy(c,()=>{if(!cart){spawnCart();capacity+=25}else{cartLevel++;capacity+=15}})};
 function toast(s){$('toast').textContent=s;$('toast').classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('toast').classList.remove('show'),1700)}
 const collectBtn=$('collect'),sellBtn=$('sell');
-function updateCollectButton(){const canCollect=scrap<capacity&&trash.some(o=>o.position.distanceTo(player.position)<2.1);collectBtn.disabled=!canCollect;collectBtn.textContent=scrap>=capacity?"⛔ Бак полон":"♻️ Собрать";collectBtn.title=scrap>=capacity?"Бак заполнен — доставь мусор на базу":canCollect?'Рядом есть мусор — можно собрать':'Подъедь к мусору';const atBase=player.position.distanceTo(basePos)<5;sellBtn.disabled=!atBase||scrap===0;sellBtn.title=!atBase?'Подъедь к главной базе':scrap===0?'Сначала собери мусор':'Сдать '+scrap+' единиц мусора';$('hint').textContent=atBase?'Ты на главной базе. Сдай собранный мусор и получи монеты.':'Собирай мусор и возвращайся на главную базу (значок базы).';}function collect(){if(scrap>=capacity){toast('Бак полон! Вернись на базу и сдай мусор');return}let near=-1,d=2.1;trash.forEach((o,i)=>{let q=o.position.distanceTo(player.position);if(q<d){d=q;near=i}});if(near<0){toast('Подойди ближе к мусору');return}const target=trash[near],kind=target.userData.kind;scene.remove(target);trash.splice(near,1);scrap++;totalCollected++;hud();updateCollectButton();saveProgress();toast(kind===3?'Редкий металл найден!':'+1 единица мусора в контейнер робота');if(trash.length<9){for(let i=0;i<14;i++)addTrash((Math.random()-.5)*34,(Math.random()-.5)*34)}}
+function updateCollectButton(){const canCollect=scrap<capacity&&trash.some(o=>o.position.distanceTo(player.position)<2.1);collectBtn.disabled=!canCollect;collectBtn.textContent=scrap>=capacity?"⛔ Бак полон":"♻️ Собрать";collectBtn.title=scrap>=capacity?"Бак заполнен — доставь мусор на базу":canCollect?'Рядом есть мусор — можно собрать':'Подъедь к мусору';const atBase=player.position.distanceTo(basePos)<5;sellBtn.disabled=!atBase||scrap===0;sellBtn.title=!atBase?'Подъедь к главной базе':scrap===0?'Сначала собери мусор':'Сдать '+scrap+' единиц мусора';$('hint').textContent=atBase?'Ты на главной базе. Сдай собранный мусор и получи монеты.':'Собирай мусор и возвращайся на главную базу (значок базы).';}function collect(){if(scrap>=capacity){toast('Бак полон! Вернись на базу и сдай мусор');return}let near=-1,d=2.1;trash.forEach((o,i)=>{let q=o.position.distanceTo(player.position);if(q<d){d=q;near=i}});if(near<0){toast('Подойди ближе к мусору');return}const target=trash[near],kind=target.userData.kind;scene.remove(target);trash.splice(near,1);scrap++;totalCollected++;hud();updateCollectButton();saveProgress();toast(kind===3?'Редкий металл найден!':'+1 единица мусора в контейнер робота');if(trash.length<9){for(let i=0;i<14;i++)addTrash(player.position.x+(Math.random()-.5)*34,player.position.z+(Math.random()-.5)*34)}}
 function sell(){if(player.position.distanceTo(basePos)>=5){toast('Подъедь к главной базе');return}if(scrap===0){toast('Контейнер пуст');return}const amount=scrap;coins+=amount*3;delivered+=amount;scrap=0;hud();workshopRefresh();updateCollectButton();saveProgress();toast('Сдано '+amount+' ед. мусора · +'+(amount*3)+' монет 🪙')}
 
 $('collect').onclick=collect;$('sell').onclick=sell;
 addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if(e.key===' '){e.preventDefault();collect()}});addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
 const joy=$('joy'),stick=$('stick');let joyOn=false;joy.addEventListener('pointerdown',e=>{joyOn=true;joy.setPointerCapture(e.pointerId);joyMove(e)});joy.addEventListener('pointermove',e=>{if(joyOn)joyMove(e)});function joyMove(e){let r=joy.getBoundingClientRect(),x=e.clientX-(r.left+r.width/2),y=e.clientY-(r.top+r.height/2),len=Math.hypot(x,y),m=34;if(len>m){x=x/len*m;y=y/len*m}stick.style.transform='translate('+x+'px,'+y+'px)';move.x=x/m;move.z=y/m}function joyEnd(){joyOn=false;move.x=move.z=0;stick.style.transform=''}joy.addEventListener('pointerup',joyEnd);joy.addEventListener('pointercancel',joyEnd);
-const clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);let dt=Math.min(clock.getDelta(),.04);if(started){let x=move.x+(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0),z=move.z+(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0);let l=Math.hypot(x,z)||1;x/=l;z/=l;const worldX=x*Math.cos(cameraYaw)+z*Math.sin(cameraYaw),worldZ=-x*Math.sin(cameraYaw)+z*Math.cos(cameraYaw);player.position.x=THREE.MathUtils.clamp(player.position.x+worldX*driveSpeed*dt,-42,42);player.position.z=THREE.MathUtils.clamp(player.position.z+worldZ*driveSpeed*dt,-42,42);for(const zone of zones){if(delivered<zone.need){const dx=player.position.x-zone.x,dz=player.position.z-zone.z,d=Math.hypot(dx,dz);if(d<zone.r){const a=Math.atan2(dz,dx);player.position.x=zone.x+Math.cos(a)*(zone.r+.15);player.position.z=zone.z+Math.sin(a)*(zone.r+.15)}}}if(Math.abs(worldX)+Math.abs(worldZ)>.05){player.rotation.y=Math.atan2(-worldX,-worldZ);const bob=Math.sin(performance.now()*.012);body.position.y=1.02+bob*.025;head.rotation.z=Math.sin(performance.now()*.004)*.035;armPivots.forEach((a,i)=>a.rotation.x=bob*(i?-.12:.12));tracks.forEach((t,i)=>t.rotation.x=bob*.035)}else{head.rotation.z*=.9;armPivots.forEach(a=>a.rotation.x*=.9)}cameraTarget.set(player.position.x,0,player.position.z);const horizontalDistance=Math.cos(cameraPitch)*cameraDistance;const target=new THREE.Vector3(player.position.x+Math.sin(cameraYaw)*horizontalDistance,Math.sin(cameraPitch)*cameraDistance,player.position.z+Math.cos(cameraYaw)*horizontalDistance);camera.position.lerp(target,1-Math.pow(.001,dt));camera.lookAt(cameraTarget)}if(drone&&started){
+const clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);let dt=Math.min(clock.getDelta(),.04);if(started){let x=move.x+(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0),z=move.z+(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0);let l=Math.hypot(x,z)||1;x/=l;z/=l;const worldX=x*Math.cos(cameraYaw)+z*Math.sin(cameraYaw),worldZ=-x*Math.sin(cameraYaw)+z*Math.cos(cameraYaw);player.position.x=THREE.MathUtils.clamp(player.position.x+worldX*driveSpeed*dt,-42,worldLimitX);player.position.z=THREE.MathUtils.clamp(player.position.z+worldZ*driveSpeed*dt,-worldLimitZ,worldLimitZ);for(const zone of zones){if(delivered<zone.need){const dx=player.position.x-zone.x,dz=player.position.z-zone.z,d=Math.hypot(dx,dz);if(d<zone.r){const a=Math.atan2(dz,dx);player.position.x=zone.x+Math.cos(a)*(zone.r+.15);player.position.z=zone.z+Math.sin(a)*(zone.r+.15)}}}if(Math.abs(worldX)+Math.abs(worldZ)>.05){player.rotation.y=Math.atan2(-worldX,-worldZ);const bob=Math.sin(performance.now()*.012);body.position.y=1.02+bob*.025;head.rotation.z=Math.sin(performance.now()*.004)*.035;armPivots.forEach((a,i)=>a.rotation.x=bob*(i?-.12:.12));tracks.forEach((t,i)=>t.rotation.x=bob*.035)}else{head.rotation.z*=.9;armPivots.forEach(a=>a.rotation.x*=.9)}cameraTarget.set(player.position.x,0,player.position.z);const horizontalDistance=Math.cos(cameraPitch)*cameraDistance;const target=new THREE.Vector3(player.position.x+Math.sin(cameraYaw)*horizontalDistance,Math.sin(cameraPitch)*cameraDistance,player.position.z+Math.cos(cameraYaw)*horizontalDistance);camera.position.lerp(target,1-Math.pow(.001,dt));camera.lookAt(cameraTarget);sun.position.set(player.position.x-12,28,player.position.z+10);sun.target.position.set(player.position.x,0,player.position.z);sun.target.updateMatrixWorld()}if(drone&&started){
  let destination;
  if(droneMode==="search"){
   if(droneCargo>=5+droneLevel)droneMode="return";
@@ -153,7 +215,7 @@ const clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);
    if(drone.position.distanceTo(destination)<.85){dronePickupTimer+=dt;if(dronePickupTimer>=Math.max(.9,2.3-droneLevel*.25)){dronePickupTimer=0;
     scene.remove(droneTarget);const index=trash.indexOf(droneTarget);if(index>=0)trash.splice(index,1);
     droneTarget=null;droneCargo++;
-    if(trash.length<9){for(let i=0;i<10;i++)addTrash((Math.random()-.5)*34,(Math.random()-.5)*34)}
+    if(trash.length<9){for(let i=0;i<10;i++)addTrash(drone.position.x+(Math.random()-.5)*34,drone.position.z+(Math.random()-.5)*34)}
     if(droneCargo>=5+droneLevel)droneMode="return";
    }}else{dronePickupTimer=0}
   }
@@ -172,6 +234,6 @@ const clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);
  drone.position.y=1.8+Math.sin(performance.now()*.004)*.16;drone.userData.cargoRing.rotation.z=performance.now()*.0015;drone.userData.scan.material.opacity=.11+Math.sin(performance.now()*.006)*.045;
 }if(cart){cart.position.set(player.position.x+Math.sin(player.rotation.y)*1.2,0,player.position.z+Math.cos(player.rotation.y)*1.2);cart.rotation.y=player.rotation.y}updateZone();updateCollectButton();saveClock+=dt;if(saveClock>3){saveClock=0;saveProgress()}renderer.render(scene,camera)}animate();
 $('begin').onclick=()=>{$('start').style.display='none';$('workshop').style.display='block';started=true;toast('Долина ждёт твоей помощи!')};
-addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.7))});
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.6))});
 hud();loadProgress();updateZone();addEventListener("pagehide",saveProgress);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")saveProgress()});
 </script></body></html>
