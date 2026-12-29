@@ -2,106 +2,20 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080b12">
-<meta name="description" content="WyTHuK Games — браузерные игры с поиском и фильтрами.">
-<title>WyTHuK — Игры</title>
+<meta name="description" content="WyTHuK — персональный сайт.">
+<title>WyTHuK</title>
 <style>
-:root{color-scheme:dark;--bg:#080b12;--panel:#111a29;--panel2:#0e1623;--text:#f4f7fb;--muted:#91a0b5;--line:#ffffff18;--a:#70e5d2;--b:#9aa8ff}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 80% -10%,#27366a55,transparent 35%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
-header{height:66px;position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:0 max(18px,env(safe-area-inset-right)) 0 max(18px,env(safe-area-inset-left));background:#080b12eF;backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
-.brand{font-size:19px;font-weight:950;letter-spacing:.14em;color:var(--text);text-decoration:none}.brand span{color:var(--a)}.topnote{font-size:11px;color:var(--muted)}
-main{width:min(1120px,calc(100% - 32px));margin:auto;padding:38px 0 64px}
-.hero{display:flex;align-items:end;justify-content:space-between;gap:22px;margin-bottom:24px}.eyebrow{font-size:10px;font-weight:850;letter-spacing:.2em;color:var(--a)}h1{font-size:clamp(38px,7vw,62px);letter-spacing:-.065em;line-height:1;margin:10px 0}.gradient{background:linear-gradient(100deg,#fff,#aab8ff 55%,var(--a));color:transparent;background-clip:text}.sub{color:var(--muted);font-size:13px;margin:0;max-width:560px}.countbox{border:1px solid var(--line);background:#ffffff07;border-radius:14px;padding:12px 16px;min-width:100px;text-align:center}.countbox b{display:block;color:var(--a);font-size:23px}.countbox span{font-size:10px;color:var(--muted)}
-.controls{display:grid;grid-template-columns:minmax(180px,1fr) auto;gap:12px;margin:24px 0 13px}.searchbox{position:relative}.searchbox span{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:17px}.searchbox input{width:100%;height:46px;padding:0 14px 0 42px;border-radius:12px;border:1px solid var(--line);background:#111a29;color:var(--text);font:inherit;outline:none}.searchbox input:focus{border-color:#70e5d288;box-shadow:0 0 0 3px #70e5d211}.sort{height:46px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:#111a29;color:var(--text);font:inherit;font-size:12px}
-.filters{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:20px}.filter{border:1px solid var(--line);border-radius:99px;background:#ffffff06;color:var(--muted);padding:8px 13px;font-size:11px;font-weight:700;cursor:pointer;transition:.18s}.filter:hover,.filter.active{border-color:#70e5d277;background:#70e5d214;color:var(--a)}
-.meta{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:11px;margin:0 2px 12px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.game{position:relative;display:flex;flex-direction:column;min-height:178px;padding:16px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,#131e2e,#0d1420);transition:transform .18s,border-color .18s;overflow:hidden}.game:hover{transform:translateY(-4px);border-color:#70e5d277}.game .emoji{width:39px;height:39px;display:grid;place-items:center;border-radius:12px;background:#70e5d216;font-size:20px}.game h2{font-size:15px;margin:13px 0 4px}.game p{font-size:11px;line-height:1.45;color:var(--muted);margin:0 0 12px}.gamebottom{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}.tag{font-size:9px;color:#b9c6d8;border:1px solid var(--line);border-radius:99px;padding:4px 7px}.play{border:0;border-radius:9px;background:var(--a);color:#071310;font-size:11px;font-weight:850;padding:8px 11px;cursor:pointer}.play:active{transform:scale(.97)}.empty{grid-column:1/-1;padding:44px 16px;text-align:center;border:1px dashed #ffffff30;border-radius:16px;color:var(--muted)}.empty b{display:block;color:var(--text);margin-bottom:5px}
-footer{border-top:1px solid var(--line);padding:20px 16px;text-align:center;color:#718096;font-size:10px}
-dialog{width:min(100%,1100px);height:min(92dvh,850px);max-width:none;max-height:none;padding:0;border:1px solid #ffffff25;border-radius:17px;background:#0d1420;color:var(--text);overflow:hidden}dialog::backdrop{background:#02040bdc;backdrop-filter:blur(5px)}.modalhead{height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 13px;border-bottom:1px solid var(--line)}.modalhead strong{font-size:13px}.modalactions{display:flex;gap:8px}.modalactions button{border:1px solid var(--line);border-radius:9px;background:#ffffff0b;color:var(--text);padding:7px 10px;font-size:11px}.modalbody{height:calc(100% - 54px)}.modalbody iframe{width:100%;height:100%;border:0;background:#0d1420}
-@media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:620px){header{height:58px}.topnote{display:none}main{padding:27px 0 48px}.hero{align-items:center}.countbox{min-width:78px;padding:9px}.countbox b{font-size:19px}.controls{grid-template-columns:1fr}.sort{width:100%}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.game{min-height:174px;padding:13px}.game h2{font-size:14px}.game p{font-size:10px}.filter{padding:7px 10px;font-size:10px}}
-@media(max-width:360px){.grid{grid-template-columns:1fr}.hero{align-items:flex-start}.countbox{margin-top:5px}}
+:root{color-scheme:dark;--bg:#080b12;--text:#f4f7fb;--muted:#91a0b5;--a:#70e5d2}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 75% 0%,#27366a55,transparent 38%),var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+main{text-align:center;max-width:560px}
+.brand{font-size:clamp(34px,9vw,58px);font-weight:950;letter-spacing:.14em}
+.brand span{color:var(--a)}
+p{color:var(--muted);margin-top:12px}
+small{display:block;margin-top:36px;color:#66758b;font-size:11px;letter-spacing:.12em}
 </style>
 </head>
-<body>
-<header><a class="brand" href="./">WyTHuK<span>.</span></a><div class="topnote">БРАУЗЕРНЫЕ ИГРЫ · ANDROID FRIENDLY</div></header>
-<main>
-<section class="hero"><div><div class="eyebrow">GAME HUB / PLAY ANYWHERE</div><h1><span class="gradient">Играй.</span> Где угодно.</h1><p class="sub">Подборка браузерных игр для телефона и компьютера. Ищи по названию, выбирай жанр и запускай прямо здесь.</p></div><div class="countbox"><b id="total">…</b><span>ИГР В КАТАЛОГЕ</span></div></section>
-<section aria-label="Каталог игр">
-<div class="controls"><label class="searchbox"><span>⌕</span><input id="search" type="search" placeholder="Найти игру..." autocomplete="off" aria-label="Поиск игр"></label><select class="sort" id="sort" aria-label="Сортировка"><option value="popular">Сначала популярные</option><option value="az">По названию А–Я</option><option value="za">По названию Я–А</option></select></div>
-<div class="filters" id="filters" aria-label="Фильтр по жанру"></div>
-<div class="meta"><span id="resultText">Показываем все игры</span><span>Нажми на карточку, чтобы играть</span></div>
-<div class="grid" id="grid" aria-live="polite"></div>
-</section>
-</main>
-<footer>WyTHuK · 142 игры · Исходники размещены локально · MIT</footer>
-<dialog id="player"><div class="modalhead"><strong id="playingTitle">Игра</strong><div class="modalactions"><button id="newTab">↗ Отдельно</button><button id="full">⛶ На весь экран</button><button id="close">✕ Закрыть</button></div></div><div class="modalbody" id="playerBody"></div></dialog>
-<script>
-const grid=document.querySelector('#grid');
-const search=document.querySelector('#search');
-const sort=document.querySelector('#sort');
-const resultText=document.querySelector('#resultText');
-const total=document.querySelector('#total');
-const filters=document.querySelector('#filters');
-const player=document.querySelector('#player');
-const playerBody=document.querySelector('#playerBody');
-const categoryNames={puzzle:'Головоломки',arcade:'Аркады',shooter:'Стрелялки',racing:'Гонки',sports:'Спорт',platformer:'Платформеры',casual:'Казуальные',board:'Настольные','word-quiz':'Слова и викторины','3d':'3D'};
-const categoryEmoji={puzzle:'🧩',arcade:'🕹️',shooter:'🎯',racing:'🏎️',sports:'⚽',platformer:'🏃',casual:'🎈',board:'♟️','word-quiz':'📝','3d':'🌐'};
-const emojiBySlug={'2048':'🔢',snake:'🐍',tetris:'🧱',sudoku:'🔢',chess:'♟️',flappy:'🐤',pacman:'👻',wordle:'🔤','rock-paper-scissors':'✊','tic-tac-toe':'⭕','crossy-road':'🐸','doodle-jump':'🚀',football:'⚽',basketball:'🏀',bowling:'🎳','bubble-pop':'🫧','bubble-shooter':'🫧','fruit-merge':'🍉',memory:'🧠','memory-cards':'🃏','car-race':'🏎️','cut-rope':'✂️',connected:'🔗','colour-pour':'🧪','cargo-stack':'📦','table-tennis':'🏓',quiz:'💡','words-of-wonder':'📚',penalty:'🥅',ludo:'🎲',cooking:'🍳',archer:'🏹'};
-let games=[],category='all',currentUrl='';
-function makeFilters(categories){
-  filters.innerHTML='';
-  const all=document.createElement('button');all.className='filter active';all.dataset.category='all';all.textContent='Все игры';filters.append(all);
-  categories.forEach(c=>{const b=document.createElement('button');b.className='filter';b.dataset.category=c.id;b.textContent=(categoryEmoji[c.id]||'🎮')+' '+(categoryNames[c.id]||c.label);filters.append(b)});
-  filters.addEventListener('click',e=>{const b=e.target.closest('.filter');if(!b)return;category=b.dataset.category;filters.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));render()});
-}
-function render(){
-  const q=search.value.trim().toLocaleLowerCase('ru');
-  let list=games.filter(g=>(category==='all'||g.category===category)&&(!q||(g.name+' '+g.description+' '+(g.tags||[]).join(' ')+' '+(categoryNames[g.category]||'')).toLocaleLowerCase('ru').includes(q)));
-  if(sort.value==='az')list.sort((a,b)=>a.name.localeCompare(b.name,'ru'));
-  if(sort.value==='za')list.sort((a,b)=>b.name.localeCompare(a.name,'ru'));
-  resultText.textContent='Найдено: '+list.length+' из '+games.length;
-  grid.innerHTML='';
-  if(!list.length){const empty=document.createElement('div');empty.className='empty';const b=document.createElement('b');b.textContent='Ничего не найдено';empty.append(b,document.createTextNode('Попробуй изменить запрос или выбрать другой жанр.'));grid.append(empty);return}
-  list.forEach(g=>{
-    const card=document.createElement('article');card.className='game';
-    const icon=document.createElement('div');icon.className='emoji';icon.textContent=emojiBySlug[g.slug]||categoryEmoji[g.category]||'🎮';
-    const title=document.createElement('h2');title.textContent=g.name;
-    const desc=document.createElement('p');desc.textContent=g.description||'Браузерная игра. Запускай и играй!';
-    const bottom=document.createElement('div');bottom.className='gamebottom';
-    const tag=document.createElement('span');tag.className='tag';tag.textContent=categoryNames[g.category]||g.category;
-    const btn=document.createElement('button');btn.className='play';btn.textContent='Играть ↗';btn.addEventListener('click',()=>openGame(g));
-    bottom.append(tag,btn);card.append(icon,title,desc,bottom);grid.append(card);
-  });
-}
-function openGame(g){
-  currentUrl='./'+g.path;
-  document.querySelector('#playingTitle').textContent=g.name;
-  playerBody.innerHTML='';
-  const frame=document.createElement('iframe');frame.src=currentUrl;frame.title=g.name;frame.allow='fullscreen; gamepad';frame.allowFullscreen=true;
-  playerBody.append(frame);player.showModal();
-}
-document.querySelector('#close').addEventListener('click',()=>player.close());
-document.querySelector('#newTab').addEventListener('click',()=>{if(currentUrl)window.open(currentUrl,'_blank','noopener')});
-document.querySelector('#full').addEventListener('click',()=>{const f=playerBody.querySelector('iframe');if(f?.requestFullscreen)f.requestFullscreen();else if(f?.webkitRequestFullscreen)f.webkitRequestFullscreen()});
-player.addEventListener('close',()=>{playerBody.innerHTML='';currentUrl=''});
-search.addEventListener('input',render);sort.addEventListener('change',render);
-document.addEventListener('keydown',e=>{if(e.key==='/'&&!player.open){e.preventDefault();search.focus()}});
-(async()=>{
-  try{
-    const response=await fetch('./games/registry.json',{cache:'no-store'});
-    if(!response.ok)throw new Error('registry '+response.status);
-    const registry=await response.json();
-    games=registry.games||[];
-    total.textContent=games.length;
-    makeFilters(registry.categories||[]);
-    render();
-  }catch(error){
-    total.textContent='—';
-    grid.innerHTML='<div class="empty"><b>Не удалось загрузить каталог</b>Обнови страницу чуть позже.</div>';
-    resultText.textContent='Ошибка загрузки';
-  }
-})();
-</script>
-</body>
+<body><main><div class="brand">WyTHuK<span>.</span></div><p>Сайт обновляется.</p><small>PERSONAL WEBSITE</small></main></body>
 </html>
