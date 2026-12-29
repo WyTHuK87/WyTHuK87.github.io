@@ -87,7 +87,7 @@
         "tiles",
         "minimal"
       ],
-      "description": "Octagon-tile sliding puzzle."
+      "description": "Передвигай восьмиугольные плитки и реши головоломку."
     },
     {
       "slug": "rock-paper-scissors",
@@ -112,7 +112,7 @@
         "numbers",
         "classic"
       ],
-      "description": "Классическая числовая головоломка 9×9."
+      "description": "Реши классическую числовую головоломку 9×9."
     },
     {
       "slug": "abhita",
@@ -124,7 +124,7 @@
         "reflex",
         "dodge"
       ],
-      "description": "Reflex-driven dodge mini-game."
+      "description": "Уворачивайся от препятствий и проверяй свою реакцию."
     },
     {
       "slug": "alien-battle",
@@ -137,7 +137,7 @@
         "top-down",
         "survival"
       ],
-      "description": "Top-down alien shooter. Survive the swarm."
+      "description": "Сражайся с пришельцами на арене и продержись как можно дольше."
     },
     {
       "slug": "antigravity",
@@ -149,7 +149,7 @@
         "physics",
         "gravity"
       ],
-      "description": "Flip gravity to navigate hazards."
+      "description": "Переключай гравитацию, чтобы обходить ловушки."
     },
     {
       "slug": "archer",
@@ -162,7 +162,7 @@
         "aim",
         "precision"
       ],
-      "description": "Aim, draw, and release. Hit your target."
+      "description": "Натягивай тетиву, целься и попадай точно в мишень."
     },
     {
       "slug": "balance-stack",
@@ -174,7 +174,7 @@
         "stacking",
         "balance"
       ],
-      "description": "Stack blocks without toppling the tower."
+      "description": "Ставь блоки друг на друга и не дай башне рухнуть."
     },
     {
       "slug": "basketball",
@@ -198,7 +198,7 @@
         "aim",
         "reflex"
       ],
-      "description": "Track and shoot flying birds."
+      "description": "Следи за летящими птицами и проверяй меткость."
     },
     {
       "slug": "bomb-blast",
@@ -210,7 +210,7 @@
         "explosions",
         "timing"
       ],
-      "description": "Time the blast to chain destruction."
+      "description": "Выбирай момент взрыва и запускай цепную реакцию."
     },
     {
       "slug": "boom-dots",
@@ -222,7 +222,7 @@
         "chain",
         "reflex"
       ],
-      "description": "Tap to detonate dots and clear the screen."
+      "description": "Нажимай на точки, запускай взрывы и очищай поле."
     },
     {
       "slug": "bowling",
@@ -235,7 +235,7 @@
         "aim",
         "sport"
       ],
-      "description": "Сбивай все кегли."
+      "description": "Сбивай все кегли за бросок."
     },
     {
       "slug": "breakoid",
@@ -248,7 +248,7 @@
         "paddle",
         "classic"
       ],
-      "description": "Breakout-style brick smashing."
+      "description": "Разбивай кирпичи мячом и не упускай его."
     },
     {
       "slug": "bubble-pop",
@@ -261,7 +261,7 @@
         "bubbles",
         "relaxing"
       ],
-      "description": "Лопай пузыри одного цвета и набирай очки."
+      "description": "Лопай одинаковые пузыри и набирай очки."
     },
     {
       "slug": "bubble-shooter",
@@ -286,7 +286,7 @@
         "whack",
         "reflex"
       ],
-      "description": "Squash bugs before they reach the goal."
+      "description": "Лови жуков, пока они не добрались до цели."
     },
     {
       "slug": "buttermilk",
@@ -299,7 +299,7 @@
         "pour",
         "cute"
       ],
-      "description": "Cute pour-and-mix idle game."
+      "description": "Смешивай ингредиенты и наблюдай за приготовлением."
     },
     {
       "slug": "candy-crush",
@@ -312,7 +312,7 @@
         "candy",
         "classic"
       ],
-      "description": "Match-3 candy puzzle."
+      "description": "Собирай комбинации из конфет по три и более."
     },
     {
       "slug": "candy-crusher",
@@ -324,7 +324,7 @@
         "match",
         "crush"
       ],
-      "description": "Smash candy patterns for points."
+      "description": "Разбивай комбинации конфет и зарабатывай очки."
     },
     {
       "slug": "cannon-blaster",
@@ -337,7 +337,7 @@
         "physics",
         "aim"
       ],
-      "description": "Aim and fire cannonballs at targets."
+      "description": "Наводи пушку и поражай цели ядрами."
     },
     {
       "slug": "cargo-stack",
@@ -349,7 +349,7 @@
         "stacking",
         "logistics"
       ],
-      "description": "Укладывай ящики, чтобы груз поместился."
+      "description": "Укладывай ящики так, чтобы груз поместился."
     },
     {
       "slug": "car-race",
@@ -362,7 +362,7 @@
         "cars",
         "traffic"
       ],
-      "description": "Управляй машиной и объезжай поток транспорта."
+      "description": "Управляй машиной и объезжай транспорт на трассе."
     },
     {
       "slug": "carrom",
@@ -375,7 +375,7 @@
         "aim",
         "classic"
       ],
-      "description": "Pocket the carrom pieces with skill."
+      "description": "Забивай игровые фишки в лузы точными ударами."
     },
     {
       "slug": "chess",
@@ -387,7 +387,7 @@
         "strategy",
         "classic"
       ],
-      "description": "Классические шахматы против компьютера."
+      "description": "Играй в классические шахматы против компьютера."
     },
     {
       "slug": "circle-path",
@@ -399,7 +399,7 @@
         "timing",
         "ring"
       ],
-      "description": "Trace the rotating circle without slipping."
+      "description": "Следуй по вращающейся окружности и не ошибайся."
     },
     {
       "slug": "circuit-bulb",
@@ -411,7 +411,7 @@
         "logic",
         "wires"
       ],
-      "description": "Wire circuits to light the bulb."
+      "description": "Соедини провода, чтобы зажечь лампочку."
     },
     {
       "slug": "catch-me-if-you-can",
@@ -423,7 +423,7 @@
         "chase",
         "stealth"
       ],
-      "description": "Outrun the chasers in a wide arena."
+      "description": "Убегай от преследователей на большой арене."
     },
     {
       "slug": "collector",
@@ -435,7 +435,7 @@
         "coins",
         "time-attack"
       ],
-      "description": "Sweep up coins before time runs out."
+      "description": "Собирай монеты, пока не закончилось время."
     },
     {
       "slug": "color-dash",
@@ -447,7 +447,7 @@
         "color-match",
         "reflex"
       ],
-      "description": "Match the player's color to pass each gate."
+      "description": "Подбирай цвет персонажа под цвет следующих ворот."
     },
     {
       "slug": "colour-pour",
@@ -484,7 +484,7 @@
         "timer",
         "kitchen"
       ],
-      "description": "Plate orders before the timer hits zero."
+      "description": "Готовь заказы и успевай подать их до конца таймера."
     },
     {
       "slug": "cool-platformer",
@@ -497,7 +497,7 @@
         "run",
         "platform"
       ],
-      "description": "Run, jump, and dash through hazards."
+      "description": "Беги, прыгай и преодолевай опасные препятствия."
     },
     {
       "slug": "cosmic-cleaner",
@@ -509,7 +509,7 @@
         "3d",
         "space"
       ],
-      "description": "3D space-junk vacuum-up game."
+      "description": "Убирай космический мусор в трёхмерном пространстве."
     },
     {
       "slug": "cricket-123",
@@ -521,7 +521,7 @@
         "cricket",
         "reflex"
       ],
-      "description": "Отбивай мячи и набирай очки."
+      "description": "Отбивай подачи и набирай очки в крикете."
     },
     {
       "slug": "crossy-road",
@@ -533,7 +533,7 @@
         "frogger",
         "endless"
       ],
-      "description": "Перепрыгивай через дороги, реки и пути."
+      "description": "Переправляйся через дороги, реки и железнодорожные пути."
     },
     {
       "slug": "crowd-control",
@@ -545,7 +545,7 @@
         "growing",
         "io-style"
       ],
-      "description": "Steer your growing crowd through obstacles."
+      "description": "Веди растущую толпу через препятствия."
     },
     {
       "slug": "curve-snake",
@@ -557,7 +557,7 @@
         "snake",
         "trail"
       ],
-      "description": "Snake-style game with smooth curve trails."
+      "description": "Управляй змейкой, оставляющей плавный след."
     },
     {
       "slug": "cut-rope",
@@ -581,7 +581,7 @@
         "survival",
         "dark"
       ],
-      "description": "Survive a horde of demonic enemies."
+      "description": "Продержись против волн демонических противников."
     },
     {
       "slug": "devil-king",
@@ -593,7 +593,7 @@
         "challenge",
         "jump"
       ],
-      "description": "Hop hazards in a devilish trial run."
+      "description": "Преодолевай коварные ловушки на сложном маршруте."
     },
     {
       "slug": "dodge-enemy",
@@ -605,7 +605,7 @@
         "dodge",
         "reflex"
       ],
-      "description": "Slip past charging enemies."
+      "description": "Уворачивайся от атакующих противников."
     },
     {
       "slug": "dodge-master",
@@ -617,7 +617,7 @@
         "endless",
         "dodge"
       ],
-      "description": "Endless dodging at increasing speed."
+      "description": "Уклоняйся от препятствий, скорость постепенно растёт."
     },
     {
       "slug": "doodle-jump",
@@ -642,7 +642,7 @@
         "chill",
         "trail"
       ],
-      "description": "Weave glowing trails through a dreamscape."
+      "description": "Прокладывай светящиеся дорожки в необычном мире."
     },
     {
       "slug": "ellars",
@@ -654,7 +654,7 @@
         "abstract",
         "dodge"
       ],
-      "description": "Surreal arcade dodger."
+      "description": "Уворачивайся от препятствий в необычной аркаде."
     },
     {
       "slug": "endless-mafia",
@@ -666,7 +666,7 @@
         "brawler",
         "endless"
       ],
-      "description": "Brawl through endless waves of mafia thugs."
+      "description": "Пробивайся через бесконечные волны противников."
     },
     {
       "slug": "endless-runner",
@@ -678,7 +678,7 @@
         "runner",
         "endless"
       ],
-      "description": "Run forever. Dodge everything."
+      "description": "Беги без остановки и уворачивайся от препятствий."
     },
     {
       "slug": "fighter-fury",
@@ -690,7 +690,7 @@
         "jet",
         "side-scroll"
       ],
-      "description": "Side-scrolling jet shooter."
+      "description": "Управляй истребителем в динамичной воздушной аркаде."
     },
     {
       "slug": "fighter-jet",
@@ -702,7 +702,7 @@
         "jet",
         "top-down"
       ],
-      "description": "Top-down jet combat."
+      "description": "Сражайся на истребителе, видя поле сверху."
     },
     {
       "slug": "flappy",
@@ -727,7 +727,7 @@
         "gravity",
         "flip"
       ],
-      "description": "Flip the world to land safely."
+      "description": "Переворачивай мир, чтобы безопасно приземляться."
     },
     {
       "slug": "fly-monkey",
@@ -739,7 +739,7 @@
         "swing",
         "jungle"
       ],
-      "description": "Swing the monkey through the canopy."
+      "description": "Помогай обезьянке пролетать между ветками."
     },
     {
       "slug": "football",
@@ -763,7 +763,7 @@
         "runner",
         "forest"
       ],
-      "description": "Sprint through a forest — dodge logs and gaps."
+      "description": "Беги по лесу, перепрыгивай брёвна и ямы."
     },
     {
       "slug": "four-dots",
@@ -775,7 +775,7 @@
         "pattern",
         "tap"
       ],
-      "description": "Tap dots in the right pattern."
+      "description": "Нажимай на точки в правильной последовательности."
     },
     {
       "slug": "fruit-basket",
@@ -788,7 +788,7 @@
         "fruits",
         "cute"
       ],
-      "description": "Catch falling fruits in your basket."
+      "description": "Лови падающие фрукты в корзину."
     },
     {
       "slug": "fruit-cosmics",
@@ -800,7 +800,7 @@
         "fruits",
         "slash"
       ],
-      "description": "Cosmic-themed fruit smasher."
+      "description": "Собирай и разбивай фрукты в космической аркаде."
     },
     {
       "slug": "fruit-merge",
@@ -825,7 +825,7 @@
         "bounce",
         "reflex"
       ],
-      "description": "Bouncy reflex arcade game."
+      "description": "Прыгай и проверяй реакцию в аркаде."
     },
     {
       "slug": "glass-step",
@@ -837,7 +837,7 @@
         "squid-game",
         "pick"
       ],
-      "description": "Pick the safe glass tile. Don't fall."
+      "description": "Выбирай безопасную стеклянную плитку и не упади."
     },
     {
       "slug": "gunman",
@@ -849,7 +849,7 @@
         "western",
         "quickdraw"
       ],
-      "description": "Quick-draw gunfight game."
+      "description": "Победи соперника в быстрой дуэли."
     },
     {
       "slug": "gun-run",
@@ -861,7 +861,7 @@
         "run-gun",
         "side-scroll"
       ],
-      "description": "Run-and-gun side-scroller."
+      "description": "Беги вперёд и преодолевай препятствия в динамичном бою."
     },
     {
       "slug": "hex-puzzle",
@@ -873,7 +873,7 @@
         "hex",
         "blocks"
       ],
-      "description": "Place hex blocks to clear the board."
+      "description": "Расставляй шестиугольные блоки и очищай игровое поле."
     },
     {
       "slug": "hungry-player",
@@ -885,7 +885,7 @@
         "eat",
         "grow"
       ],
-      "description": "Gobble food, dodge hazards, grow."
+      "description": "Собирай еду, избегай опасностей и расти."
     },
     {
       "slug": "jump-dot",
@@ -897,7 +897,7 @@
         "one-button",
         "timing"
       ],
-      "description": "Tap to jump the dot over rotating hazards."
+      "description": "Нажимай, чтобы перепрыгивать вращающиеся препятствия."
     },
     {
       "slug": "kaiju-krush",
@@ -909,7 +909,7 @@
         "destruction",
         "kaiju"
       ],
-      "description": "Smash through the city as a giant kaiju."
+      "description": "Управляй гигантским монстром и крушить город."
     },
     {
       "slug": "laser-bounce",
@@ -922,7 +922,7 @@
         "reflect",
         "logic"
       ],
-      "description": "Reflect lasers to hit all targets."
+      "description": "Отражай лазерные лучи так, чтобы попасть по всем целям."
     },
     {
       "slug": "link",
@@ -934,7 +934,7 @@
         "match",
         "mahjong"
       ],
-      "description": "Link matching tiles by shortest path."
+      "description": "Соединяй одинаковые плитки кратчайшим маршрутом."
     },
     {
       "slug": "ludo",
@@ -947,7 +947,7 @@
         "classic",
         "family"
       ],
-      "description": "Classic Ludo — you vs 3 AI opponents."
+      "description": "Играй в Лудо против трёх компьютерных соперников."
     },
     {
       "slug": "mario",
@@ -959,7 +959,7 @@
         "platformer",
         "retro"
       ],
-      "description": "Side-scrolling platformer adventure."
+      "description": "Пройди приключение с прыжками и препятствиями."
     },
     {
       "slug": "math-quest",
@@ -972,7 +972,7 @@
         "education",
         "quick"
       ],
-      "description": "Speed math challenge."
+      "description": "Решай математические примеры на скорость."
     },
     {
       "slug": "memory",
@@ -1009,7 +1009,7 @@
         "merge",
         "numbers"
       ],
-      "description": "Merge same numbers, climb the score."
+      "description": "Объединяй одинаковые числа и набирай больше очков."
     },
     {
       "slug": "one-car",
@@ -1021,7 +1021,7 @@
         "traffic",
         "reflex"
       ],
-      "description": "Steer one car through dense traffic."
+      "description": "Управляй одной машиной в плотном потоке транспорта."
     },
     {
       "slug": "orbital-outpost",
@@ -1034,7 +1034,7 @@
         "space",
         "defense"
       ],
-      "description": "3D space-station defense."
+      "description": "Защищай космическую станцию от атак."
     },
     {
       "slug": "pacman",
@@ -1046,7 +1046,7 @@
         "maze",
         "classic"
       ],
-      "description": "Eat dots. Avoid ghosts."
+      "description": "Собирай точки и избегай привидений."
     },
     {
       "slug": "pairing",
@@ -1058,7 +1058,7 @@
         "match",
         "quick"
       ],
-      "description": "Pair up matching items quickly."
+      "description": "Быстро находи и соединяй одинаковые предметы."
     },
     {
       "slug": "parkour",
@@ -1070,7 +1070,7 @@
         "parkour",
         "run"
       ],
-      "description": "Wall-run, slide, and vault forward."
+      "description": "Бегай по стенам, скользи и перепрыгивай препятствия."
     },
     {
       "slug": "pathfinder",
@@ -1082,7 +1082,7 @@
         "maze",
         "path"
       ],
-      "description": "Solve maze paths under time pressure."
+      "description": "Находи выход из лабиринта, пока не истекло время."
     },
     {
       "slug": "perfect-square",
@@ -1094,7 +1094,7 @@
         "timing",
         "precision"
       ],
-      "description": "Tap when the square aligns perfectly."
+      "description": "Нажми в нужный момент, когда квадрат совпадёт с целью."
     },
     {
       "slug": "pirates",
@@ -1106,7 +1106,7 @@
         "pirates",
         "ships"
       ],
-      "description": "Sail and battle on the high seas."
+      "description": "Плавай по морям и сражайся в пиратских приключениях."
     },
     {
       "slug": "planet-visitor",
@@ -1119,7 +1119,7 @@
         "space",
         "explore"
       ],
-      "description": "Land on alien planets in 3D."
+      "description": "Исследуй и посещай необычные планеты в 3D."
     },
     {
       "slug": "planet-war",
@@ -1132,7 +1132,7 @@
         "space",
         "defense"
       ],
-      "description": "Defend your planet from cosmic invaders."
+      "description": "Защищай свою планету от космических захватчиков."
     },
     {
       "slug": "projectile-enemy",
@@ -1144,7 +1144,7 @@
         "bullet-hell",
         "reflex"
       ],
-      "description": "Dodge and counter ranged enemies."
+      "description": "Уворачивайся от дальних атак и контратакуй."
     },
     {
       "slug": "quiz",
@@ -1156,7 +1156,7 @@
         "trivia",
         "education"
       ],
-      "description": "Проверь свои знания в викторине."
+      "description": "Проверь свои знания в викторине на разные темы."
     },
     {
       "slug": "red-light-green-light",
@@ -1168,7 +1168,7 @@
         "squid-game",
         "reflex"
       ],
-      "description": "Move on green. Freeze on red."
+      "description": "Двигайся на зелёный сигнал и замри на красный."
     },
     {
       "slug": "road-cross",
@@ -1180,7 +1180,7 @@
         "frogger",
         "timing"
       ],
-      "description": "Cross busy roads safely."
+      "description": "Безопасно переходи оживлённые дороги."
     },
     {
       "slug": "road-fighter",
@@ -1193,7 +1193,7 @@
         "race",
         "retro"
       ],
-      "description": "Top-down race weaving through traffic."
+      "description": "Гоняй по трассе и лавируй между машинами."
     },
     {
       "slug": "robot-destruction",
@@ -1205,7 +1205,7 @@
         "robots",
         "blaster"
       ],
-      "description": "Blast incoming robots to scrap."
+      "description": "Останавливай наступающих роботов."
     },
     {
       "slug": "screw-master",
@@ -1217,7 +1217,7 @@
         "sort",
         "mechanical"
       ],
-      "description": "Unscrew and sort the metal pieces."
+      "description": "Откручивай винты и сортируй металлические детали."
     },
     {
       "slug": "shadow-runner",
@@ -1229,7 +1229,7 @@
         "runner",
         "dark"
       ],
-      "description": "Sprint through a shadow world."
+      "description": "Пробегай через теневой мир и избегай опасностей."
     },
     {
       "slug": "shadow-shooter",
@@ -1241,7 +1241,7 @@
         "stealth",
         "shooter"
       ],
-      "description": "Pick off shadow enemies from cover."
+      "description": "Находи противников в тени и поражай цели."
     },
     {
       "slug": "shape-collector",
@@ -1253,7 +1253,7 @@
         "shapes",
         "match"
       ],
-      "description": "Catch only the matching shapes."
+      "description": "Собирай только фигуры нужной формы."
     },
     {
       "slug": "shape-fitter",
@@ -1265,7 +1265,7 @@
         "shapes",
         "kids"
       ],
-      "description": "Fit shapes into the right slots."
+      "description": "Подбирай фигуры к подходящим отверстиям."
     },
     {
       "slug": "shoot-enemy",
@@ -1277,7 +1277,7 @@
         "aim",
         "reflex"
       ],
-      "description": "Pick off enemies before they reach you."
+      "description": "Останавливай противников, пока они не добрались до тебя."
     },
     {
       "slug": "shooter",
@@ -1289,7 +1289,7 @@
         "arena",
         "top-down"
       ],
-      "description": "Top-down arena shooter."
+      "description": "Сражайся с противниками на арене."
     },
     {
       "slug": "signal-circuit",
@@ -1301,7 +1301,7 @@
         "logic",
         "circuit"
       ],
-      "description": "Route signals through circuit gates."
+      "description": "Прокладывай сигналы через цепи и переключатели."
     },
     {
       "slug": "sky-high",
@@ -1313,7 +1313,7 @@
         "climb",
         "endless"
       ],
-      "description": "Climb endlessly into the sky."
+      "description": "Поднимайся всё выше и выше."
     },
     {
       "slug": "slide-puzzle",
@@ -1325,7 +1325,7 @@
         "sliding",
         "classic"
       ],
-      "description": "Reassemble the image by sliding tiles."
+      "description": "Собери изображение, передвигая плитки."
     },
     {
       "slug": "snake",
@@ -1350,7 +1350,7 @@
         "family",
         "classic"
       ],
-      "description": "Roll the dice. Climb. Slide. Win."
+      "description": "Бросай кубик, поднимайся по лестницам и избегай змей."
     },
     {
       "slug": "sniper",
@@ -1362,7 +1362,7 @@
         "scope",
         "precision"
       ],
-      "description": "Steady your scope. One shot, one kill."
+      "description": "Целься точно и попадай с первого выстрела."
     },
     {
       "slug": "space-fighter",
@@ -1374,7 +1374,7 @@
         "space",
         "dogfight"
       ],
-      "description": "Dogfight through asteroid fields."
+      "description": "Сражайся в космосе среди астероидов."
     },
     {
       "slug": "spaceman",
@@ -1386,7 +1386,7 @@
         "space",
         "float"
       ],
-      "description": "Float and survive in zero gravity."
+      "description": "Управляй космонавтом и выживай в невесомости."
     },
     {
       "slug": "space-waves",
@@ -1398,7 +1398,7 @@
         "space",
         "wave"
       ],
-      "description": "Surf waves of space debris."
+      "description": "Пробирайся сквозь волны космического мусора."
     },
     {
       "slug": "square-one",
@@ -1410,7 +1410,7 @@
         "sliding",
         "minimal"
       ],
-      "description": "Slide squares to clear the board."
+      "description": "Передвигай квадраты, чтобы очистить игровое поле."
     },
     {
       "slug": "stack-tower",
@@ -1423,7 +1423,7 @@
         "stack",
         "timing"
       ],
-      "description": "Stack 3D blocks for the highest tower."
+      "description": "Складывай трёхмерные блоки и построй самую высокую башню."
     },
     {
       "slug": "stick-game",
@@ -1435,7 +1435,7 @@
         "stick",
         "draw"
       ],
-      "description": "Draw sticks to bridge gaps."
+      "description": "Рисуй мостики-палки, чтобы преодолевать пропасти."
     },
     {
       "slug": "stick-toss",
@@ -1447,7 +1447,7 @@
         "aim",
         "spin"
       ],
-      "description": "Toss sticks at the spinning target."
+      "description": "Бросай палки в движущуюся мишень."
     },
     {
       "slug": "straight-rush",
@@ -1459,7 +1459,7 @@
         "sprint",
         "reflex"
       ],
-      "description": "Sprint forward — react to oncoming hazards."
+      "description": "Мчись вперёд и уворачивайся от опасностей."
     },
     {
       "slug": "survival-run",
@@ -1471,7 +1471,7 @@
         "survival",
         "runner"
       ],
-      "description": "Outrun the danger as long as you can."
+      "description": "Убегай от опасности как можно дольше."
     },
     {
       "slug": "survivor",
@@ -1484,7 +1484,7 @@
         "survival",
         "auto"
       ],
-      "description": "Vampire-survivors-style horde survival."
+      "description": "Выживай среди бесконечных волн противников."
     },
     {
       "slug": "table-tennis",
@@ -1496,7 +1496,7 @@
         "pong",
         "sport"
       ],
-      "description": "Отбивай мяч через сетку."
+      "description": "Перекидывай мяч через сетку в настольном теннисе."
     },
     {
       "slug": "tap-target",
@@ -1508,7 +1508,7 @@
         "tap",
         "reflex"
       ],
-      "description": "Tap targets before they vanish."
+      "description": "Успевай нажимать на цели, пока они не исчезли."
     },
     {
       "slug": "tee-shooter",
@@ -1520,7 +1520,7 @@
         "aim",
         "tee"
       ],
-      "description": "Tee-up trick-shot shooter."
+      "description": "Целься и выполняй меткие броски по мишеням."
     },
     {
       "slug": "tetris",
@@ -1544,7 +1544,7 @@
         "trick",
         "platformer"
       ],
-      "description": "Trick-platformer level 1."
+      "description": "Пройди первый уровень с необычными правилами."
     },
     {
       "slug": "that-level-again-2",
@@ -1556,7 +1556,7 @@
         "trick",
         "platformer"
       ],
-      "description": "Trick-platformer level 2."
+      "description": "Пройди второй уровень с необычными правилами."
     },
     {
       "slug": "that-level-again-3",
@@ -1568,7 +1568,7 @@
         "trick",
         "platformer"
       ],
-      "description": "Trick-platformer level 3."
+      "description": "Пройди третий уровень с необычными правилами."
     },
     {
       "slug": "that-level-again-4",
@@ -1580,7 +1580,7 @@
         "trick",
         "platformer"
       ],
-      "description": "Trick-platformer level 4."
+      "description": "Пройди четвёртый уровень с необычными правилами."
     },
     {
       "slug": "that-level-again-5",
@@ -1592,7 +1592,7 @@
         "trick",
         "platformer"
       ],
-      "description": "Trick-platformer level 5."
+      "description": "Пройди пятый уровень с необычными правилами."
     },
     {
       "slug": "thunder-god",
@@ -1604,7 +1604,7 @@
         "thunder",
         "power"
       ],
-      "description": "Smite enemies with lightning."
+      "description": "Поражай противников ударами молнии."
     },
     {
       "slug": "tic-tac-toe",
@@ -1616,7 +1616,7 @@
         "classic",
         "quick"
       ],
-      "description": "Собери три крестика или нолика в ряд."
+      "description": "Собери три крестика или нолика в один ряд."
     },
     {
       "slug": "tile-tap",
@@ -1629,7 +1629,7 @@
         "tile",
         "classic"
       ],
-      "description": "Tap only the dark tiles. Don't miss."
+      "description": "Нажимай только на тёмные плитки и не ошибайся."
     },
     {
       "slug": "tower-shooter",
@@ -1641,7 +1641,7 @@
         "defense",
         "tower"
       ],
-      "description": "Defend your tower from waves of enemies."
+      "description": "Защищай башню от наступающих волн противников."
     },
     {
       "slug": "trench-defence",
@@ -1653,7 +1653,7 @@
         "defense",
         "war"
       ],
-      "description": "Hold the trench against the assault."
+      "description": "Удерживай оборону и не пропускай противников."
     },
     {
       "slug": "two-cars",
@@ -1665,7 +1665,7 @@
         "dual",
         "reflex"
       ],
-      "description": "Steer two cars at once. Catch & dodge."
+      "description": "Управляй двумя машинами одновременно: собирай и уворачивайся."
     },
     {
       "slug": "two-cars-ai",
@@ -1677,7 +1677,7 @@
         "dual",
         "ai"
       ],
-      "description": "AI-twist on the two-cars classic."
+      "description": "Испытай вариант игры про две машины с компьютерным соперником."
     },
     {
       "slug": "unruly",
@@ -1689,7 +1689,7 @@
         "logic",
         "binary"
       ],
-      "description": "Place tiles by no-three-in-a-row rules."
+      "description": "Расставляй плитки так, чтобы не было трёх одинаковых подряд."
     },
     {
       "slug": "vaccine-shooter",
@@ -1701,7 +1701,7 @@
         "health",
         "shooter"
       ],
-      "description": "Shoot viruses with your vaccine gun."
+      "description": "Защищайся от вирусов в аркадной игре."
     },
     {
       "slug": "whack-a-bug",
@@ -1713,7 +1713,7 @@
         "whack",
         "reflex"
       ],
-      "description": "Bonk the bugs as they pop up."
+      "description": "Лови жуков, как только они появляются."
     },
     {
       "slug": "wordle",
@@ -1737,7 +1737,7 @@
         "letters",
         "spelling"
       ],
-      "description": "Составляй слова из предложенных букв."
+      "description": "Составляй слова из набора букв."
     },
     {
       "slug": "penalty",
@@ -1761,7 +1761,7 @@
         "swipe",
         "slash"
       ],
-      "description": "Swipe to slice incoming threats."
+      "description": "Свайпами отражай появляющиеся угрозы."
     },
     {
       "slug": "level-devil",
@@ -1773,7 +1773,7 @@
         "trick",
         "platformer"
       ],
-      "description": "Trickster platformer that hates you."
+      "description": "Преодолевай платформенные ловушки и неожиданные препятствия."
     },
     {
       "slug": "line-trap",
@@ -1785,7 +1785,7 @@
         "draw",
         "minimal"
       ],
-      "description": "Trap the dot inside your line."
+      "description": "Запри точку внутри нарисованной линии."
     },
     {
       "slug": "window-shooter",
@@ -1797,7 +1797,7 @@
         "aim",
         "reflex"
       ],
-      "description": "Pick off enemies through the window."
+      "description": "Попадай по целям через окно."
     }
   ]
 }
